@@ -1,3 +1,60 @@
+U.M
+
+U.M-Lizenz: frei und kostenlos
+Copyright (c) 2026 JMX7777777
+
+(English translation below. The German text prevails.)
+
+Jede Person und jede Gemeinde darf U.M, also die App, den Programmcode und
+die Anleitung, kostenlos benutzen, kopieren, verändern, verbessern und
+weitergeben, auch in veränderter Form. Dafür gelten zwei Bedingungen:
+
+1. Kostenlos bleibt kostenlos. U.M darf nur kostenlos angeboten und
+   weitergegeben werden. Das gilt auch für veränderte und verbesserte
+   Fassungen und für größere Programme oder Dienste, in denen U.M oder Teile
+   davon enthalten sind. Erlaubt ist das nur, wenn auch sie kostenlos sind.
+2. Diese Lizenz und der Urheberhinweis oben müssen in jeder Kopie und jeder
+   veränderten Fassung enthalten bleiben.
+
+Videos, die mit U.M erstellt werden, gehören nicht zu U.M. Sie dürfen von
+Seiten dieser Lizenz frei verwendet werden, auch kommerziell. Für eingefügte
+Fotos, Videos, Logos und Schriften gelten deren eigene Lizenzen.
+
+Die mitgelieferten Schriften und der QR-Code-Baustein stammen von anderen und
+stehen unter ihren eigenen Lizenzen, siehe lizenzen.txt.
+
+U.M wird so bereitgestellt, wie es ist, ohne jede Gewährleistung. Soweit
+gesetzlich zulässig, haften die Urheber nicht für Schäden aus der Benutzung.
+
+----------------------------------------------------------------------
+
+U.M License: free and free of charge
+Copyright (c) 2026 JMX7777777
+
+Permission is hereby granted, free of charge, to any person or church to use,
+copy, modify, improve and distribute U.M (the app, its source code and its
+guide), including modified versions, subject to two conditions:
+
+1. Free stays free. U.M may only be offered and distributed free of charge.
+   This also applies to modified and improved versions, and to larger programs
+   or services that contain U.M or parts of it. They are permitted only if
+   they are free of charge as well.
+2. This license and the copyright notice above must be included in every copy
+   and every modified version.
+
+Videos made with U.M are not part of U.M. As far as this license is concerned,
+they may be used freely, including commercially. Photos, videos, logos and
+fonts you add are subject to their own licenses.
+
+The bundled fonts and the QR code component were made by others and are
+subject to their own licenses, see lizenzen.txt.
+
+U.M is provided "as is", without warranty of any kind. To the extent permitted
+by law, the authors are not liable for any damages arising from its use.
+
+
+----------
+
 qrcode-generator
 
 The MIT License (MIT)

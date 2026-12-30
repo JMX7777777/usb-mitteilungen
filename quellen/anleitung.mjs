@@ -89,7 +89,8 @@ const FRAGEN = [
   ['Es heißt, U.M sei schon in einem anderen Fenster geöffnet.', 'Schließe das andere Fenster und tippe auf „Neu laden“. So überschreibt sich nichts gegenseitig.'],
   ['Dieser Browser kann kein Video erstellen.', 'Aktualisiere den Browser oder nimm Chrome oder Edge, auf dem iPhone Safari mit einem aktuellen iOS.'],
   ['Wo landen meine Fotos und Texte?', 'Nur auf deinem Gerät, im Speicher deines Browsers. U.M schickt sie nirgendwohin. Die Seite selbst liegt bei GitHub, das beim Öffnen wie jede Website technische Daten wie die IP-Adresse sieht.'],
-  ['Was kostet U.M?', 'Nichts.'],
+  ['Was kostet U.M?', 'Nichts, und das bleibt so.'],
+  ['Darf ich U.M weitergeben oder verbessern?', 'Ja, gern. Jeder darf die App und den Programmcode haben, weitergeben und verbessern, solange alles kostenlos bleibt. Verkaufen ist nicht erlaubt. Deine fertigen Videos darfst du frei verwenden. Genau steht es in der [Lizenz](https://github.com/JMX7777777/usb-mitteilungen/blob/main/LICENSE).'],
 ];
 const STAND = 'Getestet ist U.M mit automatischen Tests in Microsoft Edge auf Windows, auch mit nachgestellten Handys. Auf echten Android-Handys, iPhones, Macs, Linux-Rechnern und verschiedenen Fernsehern ist es noch nicht getestet. Wenn etwas nicht klappt, [melde es hier](https://github.com/JMX7777777/usb-mitteilungen/issues).';
 const anker = i => `schritt-${i + 1}`;
@@ -101,7 +102,7 @@ const r = [`# U.M – USB-Mitteilungen`, '', '**Ansagen für die Gemeinde als be
   '## Anleitung', '', ...S.map(([t], i) => `${i + 1}. [${t}](#${anker(i)})`), `${S.length + 1}. [Hilfe, wenn etwas nicht klappt](#hilfe)`, '',
   ...S.flatMap(([t, bild, punkte, tipp], i) => [`<a id="${anker(i)}"></a>`, '', `### ${i + 1}. ${t}`, '', ...punkte.map((p, j) => `${j + 1}. ${p}`), '', ...(tipp ? [`> 💡 ${tipp}`, ''] : []), ...(bild ? [`<img src="docs/anleitung/bilder/${bild}.webp" width="300" alt="${t}">`, ''] : [])]),
   '<a id="hilfe"></a>', '', '## Hilfe, wenn etwas nicht klappt', '', ...FRAGEN.flatMap(([f, a]) => [`**${f}**  `, a, '']), '## Stand', '', STAND, '',
-  '## Für Entwickler', '', 'Die fertige App liegt in `docs`, die Quellen in `quellen`. Bauen: `cd quellen`, `npm install`, `node bauen.mjs`. Das Ergebnis landet in `App`.', '', 'Die enthaltenen Schriften stehen unter der SIL Open Font License oder der Apache License, siehe [lizenzen.txt](docs/lizenzen.txt).', ''];
+  '## Mitmachen und weitergeben', '', '**Jeder darf die App und den Code haben, verändern und verbessern, solange alles kostenlos angeboten wird.** Das gilt auch für verbesserte Fassungen. Die Einzelheiten stehen in der [Lizenz](LICENSE).', '', 'Ideen und Fehler gern [hier melden](https://github.com/JMX7777777/usb-mitteilungen/issues), Verbesserungen am Code als Pull Request.', '', '## Für Entwickler', '', 'Die fertige App liegt in `docs`, die Quellen in `quellen`. Bauen: `cd quellen`, `npm install`, `node bauen.mjs`. Das Ergebnis landet in `App`.', '', 'Die enthaltenen Schriften stehen unter der SIL Open Font License oder der Apache License, siehe [lizenzen.txt](docs/lizenzen.txt).', ''];
 fs.writeFileSync('../README.md', r.join('\n'));
 
 // ---- Seite in der App ----

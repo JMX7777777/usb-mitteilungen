@@ -254,11 +254,20 @@ Aktualisiere den Browser oder nimm Chrome oder Edge, auf dem iPhone Safari mit e
 Nur auf deinem Gerät, im Speicher deines Browsers. U.M schickt sie nirgendwohin. Die Seite selbst liegt bei GitHub, das beim Öffnen wie jede Website technische Daten wie die IP-Adresse sieht.
 
 **Was kostet U.M?**  
-Nichts.
+Nichts, und das bleibt so.
+
+**Darf ich U.M weitergeben oder verbessern?**  
+Ja, gern. Jeder darf die App und den Programmcode haben, weitergeben und verbessern, solange alles kostenlos bleibt. Verkaufen ist nicht erlaubt. Deine fertigen Videos darfst du frei verwenden. Genau steht es in der [Lizenz](https://github.com/JMX7777777/usb-mitteilungen/blob/main/LICENSE).
 
 ## Stand
 
 Getestet ist U.M mit automatischen Tests in Microsoft Edge auf Windows, auch mit nachgestellten Handys. Auf echten Android-Handys, iPhones, Macs, Linux-Rechnern und verschiedenen Fernsehern ist es noch nicht getestet. Wenn etwas nicht klappt, [melde es hier](https://github.com/JMX7777777/usb-mitteilungen/issues).
+
+## Mitmachen und weitergeben
+
+**Jeder darf die App und den Code haben, verändern und verbessern, solange alles kostenlos angeboten wird.** Das gilt auch für verbesserte Fassungen. Die Einzelheiten stehen in der [Lizenz](LICENSE).
+
+Ideen und Fehler gern [hier melden](https://github.com/JMX7777777/usb-mitteilungen/issues), Verbesserungen am Code als Pull Request.
 
 ## Für Entwickler
 
