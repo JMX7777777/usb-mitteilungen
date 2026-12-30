@@ -1,4 +1,4 @@
-const thema = (id, name, mehr = {}) => ({ id, name, titel: name, zeilen: ['Tag und Uhrzeit eintragen'], kontakt: '', link: '', sichtbar: false, fotos: [], ausschnitt: 0.2, art: 'gross', platz: 'standard', stil: '', teile: {}, extra: [], ordnung: [], grund: null, farbwelt: '', rahmen: '', ...mehr });
+const thema = (id, name, mehr = {}) => ({ id, name, titel: name, zeilen: ['Tag und Uhrzeit eintragen'], kontakt: '', link: '', sichtbar: false, fotos: [], ausschnitt: 0.2, art: 'gross', platz: 'standard', stil: '', teile: {}, extra: [], ordnung: [], grund: null, farbwelt: '', rahmen: '', gruppen: [], ...mehr });
 
 // Jede Farbwelt: Grund, drei wandernde Lichter, Schrift und Akzent
 export const FARBWELTEN = {
@@ -139,6 +139,7 @@ export function standardZustand() {
     rechts: { titel: 'Next Steps', seite: 'rechts', breite: 'normal', pfeil: true },
     grund: { art: 'licht', bild: '', staerke: 0.5, tempo: 1 },
     stil: 'modern',
+    gruppen: [], // Gruppen aus Logo, Name, Ort und Spalte
     teile: { marke: {} }, // Lage und Aussehen von Logo, Gemeindename, Ort und Spalte
     schriften: [], // eigene Schriften: id, name, daten
     themen: [

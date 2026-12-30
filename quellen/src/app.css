@@ -94,8 +94,12 @@ canvas.probe { width: 100%; height: auto; }
 .breit { width: 100%; } .abstand { margin-bottom: 18px; }
 .zeile { display: flex; gap: 8px; align-items: end; } .zeile label { flex: 1; margin: 0; } .zeile button { height: 48px; }
 .teilkopf { display: flex; align-items: center; justify-content: space-between; font-size: 20px; font-weight: 800; margin-bottom: 14px; position: sticky; top: -10px; z-index: 2; background: var(--flaeche); padding: 8px 0; }
-.teilkopf .muell { background: var(--karte2); color: #ff9ab3; width: 46px; height: 46px; padding: 0; display: grid; place-items: center; margin: 0 10px 0 auto; }
-.teilkopf button:not(.muell) { background: var(--hell); color: #1b2005; border-radius: 99px; font-size: 15px; }
+.teilkopf strong { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.teilkopf .muell, .teilkopf .rund { background: var(--karte2); color: #ff9ab3; width: 46px; height: 46px; padding: 0; display: grid; place-items: center; margin: 0 8px 0 0; flex: none; } .teilkopf .rund { color: var(--text); margin-left: auto; } .teilkopf .muell:nth-child(2) { margin-left: auto; }
+.gruppenfeld { background: var(--karte); border-radius: 16px; padding: 12px 14px; margin-bottom: 16px; font-size: 13.5px; } .gruppenfeld .zeile { margin-top: 10px; } .gruppenfeld button { flex: 1; background: var(--karte2); padding-inline: 8px; font-size: 14px; }
+.auswahlliste { display: grid; gap: 7px; } .auswahlliste button { text-align: left; border: 2px solid transparent; min-height: 46px; } .auswahlliste button[aria-pressed=true] { border-color: var(--hell); background: var(--karte2); } .auswahlliste button:disabled { opacity: .4; } .auswahlliste small { margin-left: 8px; color: var(--leise); }
+.haupt:disabled { opacity: .45; } .ebene small.marke { color: var(--hell); }
+.teilkopf button:not(.muell, .rund) { background: var(--hell); color: #1b2005; border-radius: 99px; font-size: 15px; }
 
 #ablage { border: 2px dashed var(--rand); border-radius: 18px; padding: 14px; margin-top: 8px; text-align: center; }
 #ablage.drueber { border-color: var(--hell); background: #2f3320; }
@@ -142,6 +146,8 @@ canvas.probe { width: 100%; height: auto; }
 .teil::before { content: ''; position: absolute; inset: -6px; border-radius: 6px; border: 2px solid transparent; }
 .teil:hover::before { border-color: #ffffff99; }
 .teil.gewaehlt::before { border-color: #fff; box-shadow: 0 0 0 2px var(--lila); }
+.teil.dabei::before { border: 2px dashed var(--hell); }
+#ebene .gruppenrahmen { position: absolute; z-index: 100; pointer-events: none; border: 2px solid #fff; box-shadow: 0 0 0 2px var(--lila); border-radius: 6px; margin: 0; } #ebene .gruppenrahmen .griff { pointer-events: auto; touch-action: none; }
 .griff { position: absolute; width: 18px; height: 18px; border-radius: 50%; background: #fff; border: 3px solid var(--lila); box-shadow: 0 1px 5px #0006; }
 .griff::after { content: ''; position: absolute; inset: -12px; border-radius: 50%; }
 .ecke { right: -15px; bottom: -15px; cursor: nwse-resize; }

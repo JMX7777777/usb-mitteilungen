@@ -29,6 +29,8 @@ function el(art, eigenschaften = {}, ...kinder) {
 }
 const zeichen = pfad => { const s = el('span'); s.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${pfad}</svg>`; return s.firstChild; };
 const ZEICHEN = {
+  gruppe: '<path d="M3 7V3h4M17 3h4v4M21 17v4h-4M7 21H3v-4"/><rect x="7" y="7" width="6" height="6" rx="1"/><path d="M16 11h1v6h-6v-1"/>',
+  loesen: '<rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/><path d="m15 5 4 4M19 5l-4 4"/>',
   galerie: '<circle cx="7" cy="7" r="4"/><path d="m17 3 1.3 2.7 2.9.4-2.1 2 .5 2.9-2.6-1.4-2.6 1.4.5-2.9-2.1-2 2.9-.4zM3 14h8v7H3zM17 21l-3.5-3.6a2 2 0 0 1 3.5-2.2 2 2 0 0 1 3.5 2.2z"/>',
   rahmen: '<path d="M4 3h16v18H4zM7 6h10v9H7z"/>',
   auf: '<path d="m6 15 6-6 6 6"/>', ab: '<path d="m6 9 6 6 6-6"/>',
@@ -149,11 +151,12 @@ $('#zurueck').onclick = () => schritt(frueher, spaeter);
 $('#vor').onclick = () => schritt(spaeter, frueher);
 addEventListener('keydown', e => {
   if (!$('#export').hidden) return;
-  if (e.key === 'Escape' && auswahl) return waehleTeil(null);
+  if (e.key === 'Escape' && (auswahl || mehrere)) return waehleTeil(null);
   if (e.target.matches?.('input:not([type=range])')) return;
-  if ((e.key === 'Delete' || e.key === 'Backspace') && auswahl && auswahl !== 'grund' && !$('.tour')) { e.preventDefault(); return loesche(auswahl); }
+  if ((e.key === 'Delete' || e.key === 'Backspace') && auswahl && auswahl !== 'grund' && !$('.tour')) { e.preventDefault(); return inGruppe(auswahl) ? loescheGruppe(auswahl) : loesche(auswahl); }
   if (!(e.ctrlKey || e.metaKey)) return;
   const k = e.key.toLowerCase();
+  if (k === 'g' && thema() && !$('.tour')) { e.preventDefault(); if (e.shiftKey) { if (auswahl) loeseAuf(auswahl); } else if (mehrere) gruppiere(); else sammle(auswahl === 'grund' ? null : auswahl); return; }
   if (k === 'z' || k === 'y') { e.preventDefault(); k === 'y' || e.shiftKey ? schritt(spaeter, frueher) : schritt(frueher, spaeter); }
 });
 
@@ -166,14 +169,63 @@ const anfassen = griffe({
   leinwand: $('#leinwand'), ebene: $('#ebene'), name: o => nameVon(o, extraVon(o.key)),
   waehle: (key, schreiben) => { if (key !== null || auswahl !== 'grund') waehleTeil(key); if (schreiben) $('#felder input:not([type])')?.select(); },
   setze: (o, werte) => { setzeTeil(o.key, werte); geaendert(); },
+  gruppe: key => gruppeVon(key), mehr: () => mehrere, umschalte: key => umschalten(key),
+  setzeViele: l => { for (const [o, werte] of l) setzeTeil(o.key, werte); geaendert(); },
   fertig: () => zeigeFelder(),
 });
+// ---- Gruppen ----
+// Was in allen Themen steht (Logo, Name, Ort, Spalte), hat eigene Gruppen; mit Teilen eines Themas lässt es sich nicht mischen
+let mehrere = null;
+const gruppenVon = key => alleKeys.includes(key) ? z.gruppen : thema()?.gruppen ?? [];
+const gruppeVon = key => key ? gruppenVon(key).find(g => g.includes(key)) ?? null : null;
+const inGruppe = key => { const g = gruppeVon(key), n = g ? orte.filter(o => g.includes(o.key)).length : 0; return n > 1 ? n : 0; };
+function sammle(key) {
+  if (start !== null) spiele(false);
+  waehleTeil(null);
+  mehrere = new Set(key ? gruppeVon(key) ?? [key] : []);
+  zeigeFelder(); male();
+}
+const passtDazu = key => !mehrere?.size || alleKeys.includes(key) === alleKeys.includes([...mehrere][0]);
+function umschalten(key) {
+  if (!mehrere) sammle(auswahl);
+  if (!passtDazu(key)) return melde('Logo, Name, Ort und Spalte stehen in allen Themen. Sie lassen sich nur miteinander gruppieren.');
+  melde('');
+  const da = mehrere.has(key);
+  for (const k of gruppeVon(key) ?? [key]) da ? mehrere.delete(k) : mehrere.add(k);
+  zeigeFelder(); male();
+}
+function gruppiere() {
+  const keys = [...mehrere].filter(k => orte.some(o => o.key === k));
+  if (keys.length < 2) return;
+  const alle = gruppenVon(keys[0]);
+  alle.splice(0, alle.length, ...alle.filter(g => !g.some(k => keys.includes(k))), keys);
+  waehleTeil(keys[0]); geaendert();
+}
+function loeseAuf(key) {
+  const alle = gruppenVon(key), g = gruppeVon(key);
+  if (!g) return;
+  alle.splice(alle.indexOf(g), 1);
+  zeigeFelder(); geaendert();
+}
+function sammelSeite() {
+  const n = mehrere.size;
+  return [el('div', { className: 'teilkopf' }, el('strong', {}, 'Mehrere auswählen'), el('button', { onclick: () => waehleTeil(null) }, 'Abbrechen')),
+    el('p', { className: 'hinweis oben' }, 'Tippe im Bild oder hier alles an, was zusammengehört.'),
+    el('button', { className: 'haupt breit abstand', disabled: n < 2, onclick: gruppiere }, n < 2 ? 'Teile gruppieren' : `${n} Teile gruppieren`),
+    el('div', { className: 'auswahlliste' }, ...[...ebenen].reverse().filter(e => !e.weg).map(e => { const klein = extraVon(e.key)?.text ?? unterName(e.key); return el('button', { 'aria-pressed': mehrere.has(e.key), 'aria-label': nameKey(e.key), disabled: !passtDazu(e.key), onclick: () => umschalten(e.key) }, nameKey(e.key), ...(klein ? [el('small', {}, klein)] : [])); }))];
+}
+// Bei Fotos und Textzeilen steckt die Nummer im Schlüssel: nach dem Löschen eines Fotos rücken die übrigen auf
+function ohneInGruppen(key) {
+  const alle = gruppenVon(key), nr = key.startsWith('karte') ? +key.slice(5) : -1;
+  const neu = alle.map(g => g.filter(k => k !== key).map(k => nr >= 0 && k.startsWith('karte') && +k.slice(5) > nr ? 'karte' + (k.slice(5) - 1) : k)).filter(g => g.length > 1);
+  alle.splice(0, alle.length, ...neu);
+}
 // Löschen: Eigenes verschwindet ganz, Texte werden geleert, was zu jedem Thema gehört, wird nur ausgeblendet
 function loesche(key) {
   const t = thema(), extra = extraVon(key), n = nameVon({ key }, extra);
   let hinweis = '';
-  if (extra) { t.extra.splice(t.extra.indexOf(extra), 1); delete t.teile[key]; }
-  else if (key.startsWith('karte')) t.fotos.splice(+key.slice(5), 1);
+  if (extra) { t.extra.splice(t.extra.indexOf(extra), 1); delete t.teile[key]; ohneInGruppen(key); }
+  else if (key.startsWith('karte')) { t.fotos.splice(+key.slice(5), 1); ohneInGruppen(key); }
   else if (/^z\d/.test(key)) t.zeilen[+key.slice(1)] = '';
   else if (key === 'titel' || key === 'kontakt') t[key] = '';
   else if (key === 'qr') t.link = '';
@@ -182,9 +234,15 @@ function loesche(key) {
   zeigeFelder(); geaendert();
   if (hinweis) melde(hinweis);
 }
+function loescheGruppe(key) {
+  // Von hinten nach vorn, damit die Nummern der Fotos stimmen
+  const keys = [...gruppeVon(key)].sort((a, b) => b.localeCompare(a, 'de', { numeric: true }));
+  for (const k of keys) if (ebenen.some(e => e.key === k && !e.weg)) loesche(k);
+  waehleTeil(null);
+}
 const muelleimer = (n, key, className) => el('button', { className, title: 'Löschen', 'aria-label': `${n} löschen`, onclick: e => { e.stopPropagation(); loesche(key); } }, zeichen(ZEICHEN.muell));
 function waehleTeil(key) {
-  probe = null;
+  probe = null; mehrere = null;
   auswahl = key;
   zeigeFelder();
   if (plan) male();
@@ -207,7 +265,7 @@ function zeigeDauer() {
 function spiele(an) {
   if (an && !zeitplan(z).szenen.length) return melde('Bitte mindestens ein Thema einblenden.');
   start = an ? performance.now() : null; probe = null;
-  if (an && auswahl) waehleTeil(null);
+  if (an && (auswahl || mehrere)) waehleTeil(null);
   zeigeSpiel();
   aktualisiere();
 }
@@ -275,7 +333,7 @@ const mitZeig = (o, art) => Object.entries(o).map(([k, n]) => [k, n, zeig(`${art
 
 function waehle(id) {
   if (id !== gewaehlt) lupe.ganz();
-  gewaehlt = id; reiter = 'Thema'; auswahl = null; probe = null;
+  gewaehlt = id; reiter = 'Thema'; auswahl = null; mehrere = null; probe = null;
   if (start !== null) spiele(false);
   zeigeListe(); zeigeFelder(); zeigeDauer(); aktualisiere();
   holeThema();
@@ -331,7 +389,7 @@ const SEITEN = {
         ondragleave: e => e.currentTarget.classList.remove('drueber'),
         ondrop: e => { e.preventDefault(); e.currentTarget.classList.remove('drueber'); nimmFotos([...e.dataTransfer.files]); } },
       el('div', { id: 'fotos' }, ...t.fotos.map((f, i) => el('div', { className: 'foto' }, el('img', { src: f, alt: `Foto ${i + 1}` }),
-        el('button', { 'aria-label': `Foto ${i + 1} entfernen`, onclick: () => { t.fotos.splice(i, 1); zeigeFelder(); geaendert(); } }, zeichen(ZEICHEN.muell))))),
+        el('button', { 'aria-label': `Foto ${i + 1} entfernen`, onclick: () => { t.fotos.splice(i, 1); ohneInGruppen('karte' + i); zeigeFelder(); geaendert(); } }, zeichen(ZEICHEN.muell))))),
       dateien, el('button', { onclick: () => dateien.click() }, 'Fotos auswählen'), el('p', { className: 'hinweis nurmaus' }, 'oder hierher ziehen'))),
       dazu(true),
       quellen(),
@@ -355,7 +413,7 @@ const SEITEN = {
   },
   Ebenen: () => thema() ? [
     el('p', { className: 'hinweis oben' }, 'Oben in der Liste liegt vorn. Anklicken, um eine Ebene zu bearbeiten.'),
-    el('div', { id: 'ebenen' }), dazu(),
+    el('button', { className: 'breit abstand', onclick: () => sammle() }, 'Mehrere auswählen'), el('div', { id: 'ebenen' }), dazu(),
   ] : [el('p', { className: 'hinweis' }, 'Links ein Thema wählen oder ein neues anlegen.')],
   Aussehen() {
     const probe = w => el('span', { className: 'probe', style: `background:linear-gradient(120deg, ${w.grund} 20%, ${w.lichter[0]}, ${w.lichter[1]})` });
@@ -450,7 +508,7 @@ function dazu(mitGrund = false) {
 }
 
 // ---- Ebenen ----
-const ebenenOffen = () => reiter === 'Ebenen' && !auswahl;
+const ebenenOffen = () => reiter === 'Ebenen' && !auswahl && !mehrere;
 const nameKey = key => nameVon({ key }, extraVon(key));
 const unterName = key => { const x = extraVon(key); return x?.form ? formName(x.form) : FOTORAHMEN[thema().teile[key]?.rahmen]?.[0]; };
 function zeigeEbenen() {
@@ -461,7 +519,7 @@ function zeigeEbenen() {
   liste.replaceChildren(...ebenen.map((e, i) => {
     const n = nameKey(e.key), text = extraVon(e.key)?.text;
     return el('div', { className: `ebene${e.weg ? ' aus' : ''}` },
-      el('button', { className: 'name', onclick: () => waehleTeil(e.key) }, n, ...(text ? [el('small', {}, text)] : unterName(e.key) ? [el('small', {}, unterName(e.key))] : e.alle ? [el('small', {}, 'in allen Themen')] : [])),
+      el('button', { className: 'name', onclick: () => waehleTeil(e.key) }, n, ...(text ? [el('small', {}, text)] : unterName(e.key) ? [el('small', {}, unterName(e.key))] : e.alle ? [el('small', {}, 'in allen Themen')] : []), ...(gruppeVon(e.key) ? [el('small', { className: 'marke' }, 'Gruppe')] : [])),
       knopf(n, 'nach vorn', ZEICHEN.auf, () => tausche(i, 1), i === ebenen.length - 1), knopf(n, 'nach hinten', ZEICHEN.ab, () => tausche(i, -1), i === 0),
       knopf(n, e.weg ? 'einblenden' : 'ausblenden', e.weg ? ZEICHEN.aus : ZEICHEN.an, () => { e.weg = !e.weg; setzeTeil(e.key, { weg: e.weg }); zeigeEbenen(); geaendert(); }),
       ...(extraVon(e.key) || e.key.startsWith('karte') ? [muelleimer(n, e.key, 'klein')] : []));
@@ -515,7 +573,8 @@ function teilSeite() {
   const inhalt = extra ? extra.text : key === 'spalte' ? z.rechts.titel : GEMEINDE[key] ? z.logo[GEMEINDE[key]] : zeile >= 0 ? t.zeilen[zeile] : t[key];
   const regler = (name, min, max, wert, tun) => el('label', {}, name, el('input', { type: 'range', min, max, step: 1, value: Math.round(wert), oninput: e => tun(Number(e.target.value)) }));
   const jetzt = () => orte.find(o => o.key === key), groesse = o => o.g && o.art !== 'figur' ? o.g : o.art === 'figur' || o.art === 'bild' ? o.b / 4 : o.f * 100;
-  const seite = [el('div', { className: 'teilkopf' }, el('strong', {}, nameVon({ key }, extra)), muelleimer(nameVon({ key }, extra), key, 'muell'), el('button', { onclick: () => waehleTeil(null) }, 'Fertig'))];
+  const seite = [el('div', { className: 'teilkopf' }, el('strong', {}, nameVon({ key }, extra)), el('button', { className: 'rund', title: inGruppe(key) ? 'Gruppe auflösen' : 'Gruppieren', 'aria-label': inGruppe(key) ? 'Gruppe auflösen' : 'Gruppieren', onclick: () => inGruppe(key) ? loeseAuf(key) : sammle(key) }, zeichen(inGruppe(key) ? ZEICHEN.loesen : ZEICHEN.gruppe)), muelleimer(nameVon({ key }, extra), key, 'muell'), el('button', { onclick: () => waehleTeil(null) }, 'Fertig'))];
+  if (inGruppe(key)) seite.push(el('div', { className: 'gruppenfeld' }, el('p', {}, `Gruppe mit ${inGruppe(key)} Teilen. Im Bild bewegt sich alles zusammen, hier änderst du nur dieses Teil.`), el('div', { className: 'zeile' }, el('button', { onclick: () => loeseAuf(key) }, 'Gruppe auflösen'), el('button', { onclick: () => loescheGruppe(key) }, 'Ganze Gruppe löschen'))));
   const rahmbar = !!extra?.bild || (key.startsWith('karte') && !(t.art === 'handy' && key === 'karte0')), rahmen = rahmbar ? st.rahmen ?? (extra ? '' : t.rahmen) : '';
   if (rahmbar) {
     seite.push(el('button', { className: 'breit', 'aria-label': 'Rahmen ändern', onclick: () => galerie({ nurRahmen: true, jetzt: rahmen === 'ohne' ? '' : rahmen, foto: bilder.get(extra ? extra.bild : t.fotos[+key.slice(5)]), fertig: e => neu({ rahmen: e.rahmen || 'ohne' }) }) }, `Rahmen: ${FOTORAHMEN[rahmen]?.[0] ?? 'ohne'}`));
@@ -561,10 +620,10 @@ function zeigeFelder() {
   if (auswahl && !thema() && !alleKeys.includes(auswahl)) auswahl = null;
   if (auswahl?.startsWith('e') && !extraVon(auswahl)) auswahl = null;
   // Wer eine Leiste zur Seite gewischt hat, soll nach dem Antippen dort bleiben
-  const weg = new Map([...document.querySelectorAll('#felder [data-leiste]')].map(e => [e.dataset.leiste, [e.scrollLeft, e.scrollTop]])), seite = auswahl ?? reiter, oben = seite === letzteSeite ? $('#felder').scrollTop : 0;
+  const weg = new Map([...document.querySelectorAll('#felder [data-leiste]')].map(e => [e.dataset.leiste, [e.scrollLeft, e.scrollTop]])), seite = mehrere ? 'mehrere' : auswahl ?? reiter, oben = seite === letzteSeite ? $('#felder').scrollTop : 0;
   letzteSeite = seite;
-  $('#reiter').replaceChildren(...Object.keys(SEITEN).map(n => el('button', { role: 'tab', 'aria-selected': n === reiter && !auswahl, onclick: () => { reiter = n; waehleTeil(null); } }, zeichen(ZEICHEN[n]), el('span', {}, n))));
-  $('#felder').replaceChildren(...(auswahl ? teilSeite() : SEITEN[reiter]()));
+  $('#reiter').replaceChildren(...Object.keys(SEITEN).map(n => el('button', { role: 'tab', 'aria-selected': n === reiter && !auswahl && !mehrere, onclick: () => { reiter = n; waehleTeil(null); } }, zeichen(ZEICHEN[n]), el('span', {}, n))));
+  $('#felder').replaceChildren(...(mehrere ? sammelSeite() : auswahl ? teilSeite() : SEITEN[reiter]()));
   for (const e of document.querySelectorAll('#felder [data-leiste]')) { const w = weg.get(e.dataset.leiste); if (w) [e.scrollLeft, e.scrollTop] = w; }
   $('#felder').scrollTop = oben;
   if ($('.looks')) kleinSpaeter(60);

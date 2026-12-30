@@ -48,14 +48,14 @@ function heutig(z) {
   if (z?.rechts && z.themen) {
     const v = standardZustand();
     z.rechts = { ...v.rechts, ...z.rechts };
-    for (const k of ['farben', 'stil', 'teile', 'schriften', 'grund']) z[k] ??= v[k];
+    for (const k of ['farben', 'stil', 'teile', 'schriften', 'grund', 'gruppen']) z[k] ??= v[k];
     // Früher waren Logo, Name und Ort ein Teil: Lage merken, Aussehen an alle drei weitergeben
     if (z.teile && typeof z.teile === 'object' && !z.teile.marke) {
       const { x, y, f, d, ...aussehen } = z.teile.logo ?? {}, marke = Object.fromEntries(Object.entries({ x, y, f, d }).filter(([, w]) => w !== undefined));
       z.teile = { ...z.teile, marke };
       if (z.teile.logo) { const { schrift, farbe, ...bild } = aussehen; Object.assign(z.teile, { logo: bild, gname: { ...aussehen }, gort: { ...aussehen } }); }
     }
-    if (Array.isArray(z.themen)) for (const t of z.themen) if (t && typeof t === 'object') { t.platz ??= 'standard'; t.stil ??= ''; t.teile ??= {}; t.extra ??= []; t.ordnung ??= []; t.grund ??= null; t.farbwelt ??= ''; t.rahmen ??= ''; }
+    if (Array.isArray(z.themen)) for (const t of z.themen) if (t && typeof t === 'object') { t.platz ??= 'standard'; t.stil ??= ''; t.teile ??= {}; t.extra ??= []; t.ordnung ??= []; t.grund ??= null; t.farbwelt ??= ''; t.rahmen ??= ''; t.gruppen ??= []; }
   }
   return z;
 }
@@ -73,6 +73,7 @@ const teile = o => o && typeof o === 'object' && !Array.isArray(o) && Object.val
     : k === 'bew' ? Object.hasOwn(BEWEGUNGEN, w) || Object.hasOwn(TEXTBEWEGUNGEN, w)
     : k === 'rein' ? Object.hasOwn(AUFTRITTE, w) || Object.hasOwn(TEXTAUFTRITTE, w)
     : ['gross', 'hinten', 'weg'].includes(k) && typeof w === 'boolean'));
+const gruppen = l => Array.isArray(l) && l.every(g => texte(g) && g.length > 1);
 const extras = l => Array.isArray(l) && l.every(e => e && text(e.id) && (e.form !== undefined ? [FORMEN, FIGUREN, DEKO, BILDRAHMEN].some(l => Object.hasOwn(l, e.form)) : e.bild !== undefined ? bild(e.bild) : text(e.text)));
 const grund = g => g && Object.hasOwn(HINTERGRUENDE, g.art) && (g.bild === '' || (g.art === 'film' ? typeof g.bild === 'string' && g.bild.startsWith(FILM) : bild(g.bild))) && zahl(g.staerke, 0, 1) && [0, 1, 2].includes(g.tempo);
 const welt = w => w === 'eigene' || Object.hasOwn(FARBWELTEN, w);
@@ -82,11 +83,11 @@ function gueltig(z) {
     && text(z.logo?.bild, z.logo?.name, z.logo?.ort) && welt(z.farbwelt) && grund(z.grund)
     && ['grund', 'licht1', 'licht2', 'akzent'].every(k => /^#[0-9a-f]{6}$/i.test(z.farben?.[k]))
     && text(z.rechts?.titel) && Object.hasOwn(SEITEN, z.rechts.seite) && Object.hasOwn(BREITEN, z.rechts.breite) && typeof z.rechts.pfeil === 'boolean'
-    && Object.hasOwn(STILE, z.stil) && teile(z.teile) && eigene(z.schriften)
+    && Object.hasOwn(STILE, z.stil) && teile(z.teile) && gruppen(z.gruppen) && eigene(z.schriften)
     && zahl(z.sekunden, 4, 60) && zahl(z.minuten, 1, 120)
     && (z.logo.bild === '' || bild(z.logo.bild))
     && Array.isArray(z.themen) && z.themen.every(t => t && text(t.id, t.name, t.titel, t.kontakt, t.link) && texte(t.zeilen) && Array.isArray(t.fotos) && t.fotos.every(bild) && Object.hasOwn(ARTEN, t.art) && zahl(t.ausschnitt, 0, 1) && typeof t.sichtbar === 'boolean'
-      && Object.hasOwn(PLAETZE, t.platz) && (t.stil === '' || Object.hasOwn(STILE, t.stil)) && (t.rahmen === '' || Object.hasOwn(FOTORAHMEN, t.rahmen)) && teile(t.teile) && extras(t.extra) && texte(t.ordnung) && (t.grund === null || grund(t.grund)) && (t.farbwelt === '' || welt(t.farbwelt)));
+      && Object.hasOwn(PLAETZE, t.platz) && (t.stil === '' || Object.hasOwn(STILE, t.stil)) && (t.rahmen === '' || Object.hasOwn(FOTORAHMEN, t.rahmen)) && teile(t.teile) && gruppen(t.gruppen) && extras(t.extra) && texte(t.ordnung) && (t.grund === null || grund(t.grund)) && (t.farbwelt === '' || welt(t.farbwelt)));
 }
 
 export async function ausDatei(datei) {

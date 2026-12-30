@@ -34,12 +34,13 @@
 14. [Den Hintergrund ändern](#schritt-14)
 15. [Kostenlose Bilder und Videos finden](#schritt-15)
 16. [Ebenen: was liegt vorn, was hinten?](#schritt-16)
-17. [„Next Steps“ und die Farben ändern](#schritt-17)
-18. [Das Video erstellen](#schritt-18)
-19. [Auf den USB-Stick speichern](#schritt-19)
-20. [Am Fernseher abspielen](#schritt-20)
-21. [Sichern und auf ein anderes Gerät mitnehmen](#schritt-21)
-22. [Hilfe, wenn etwas nicht klappt](#hilfe)
+17. [Teile gruppieren](#schritt-17)
+18. [„Next Steps“ und die Farben ändern](#schritt-18)
+19. [Das Video erstellen](#schritt-19)
+20. [Auf den USB-Stick speichern](#schritt-20)
+21. [Am Fernseher abspielen](#schritt-21)
+22. [Sichern und auf ein anderes Gerät mitnehmen](#schritt-22)
+23. [Hilfe, wenn etwas nicht klappt](#hilfe)
 
 <a id="schritt-1"></a>
 
@@ -226,7 +227,20 @@
 
 <a id="schritt-17"></a>
 
-### 17. „Next Steps“ und die Farben ändern
+### 17. Teile gruppieren
+
+1. Ein Teil im Bild antippen, dann oben auf das Zeichen für **Gruppieren** links neben dem Mülleimer. Oder unter **Ebenen** auf **Mehrere auswählen** tippen.
+2. Alles antippen, was zusammengehört, dann **Teile gruppieren**.
+3. Jetzt lässt sich alles gemeinsam verschieben, am weißen Punkt größer ziehen und am grünen drehen.
+4. Mit **Gruppe auflösen** ist wieder jedes Teil für sich.
+
+> 💡 Am Laptop geht es auch mit Umschalt-Klick und Strg+G, auflösen mit Strg+Umschalt+G. Logo, Name, Ort und Spalte stehen in allen Themen und lassen sich nur miteinander gruppieren.
+
+<img src="docs/anleitung/bilder/gruppe.webp" width="300" alt="Teile gruppieren">
+
+<a id="schritt-18"></a>
+
+### 18. „Next Steps“ und die Farben ändern
 
 1. Unten auf **Aussehen** tippen.
 2. Bei **Text der Spalte** etwas Eigenes schreiben, zum Beispiel „Willkommen“.
@@ -236,9 +250,9 @@
 
 <img src="docs/anleitung/bilder/aussehen.webp" width="300" alt="„Next Steps“ und die Farben ändern">
 
-<a id="schritt-18"></a>
+<a id="schritt-19"></a>
 
-### 18. Das Video erstellen
+### 19. Das Video erstellen
 
 1. Unten auf **Video** tippen.
 2. Die Länge eintragen. 30 Minuten passen gut vor und nach dem Gottesdienst.
@@ -248,9 +262,9 @@
 
 <img src="docs/anleitung/bilder/video.webp" width="300" alt="Das Video erstellen">
 
-<a id="schritt-19"></a>
+<a id="schritt-20"></a>
 
-### 19. Auf den USB-Stick speichern
+### 20. Auf den USB-Stick speichern
 
 1. **Laptop:** Stick einstecken, **Speichern** antippen und den Stick als Ort wählen.
 2. **Android:** **Speichern** antippen. Dann einen USB-C-Stick einstecken und das Video in der Dateien-App vom Ordner „Downloads“ auf den Stick kopieren.
@@ -261,9 +275,9 @@
 
 <img src="docs/anleitung/bilder/fertig.webp" width="300" alt="Auf den USB-Stick speichern">
 
-<a id="schritt-20"></a>
+<a id="schritt-21"></a>
 
-### 20. Am Fernseher abspielen
+### 21. Am Fernseher abspielen
 
 1. Den Stick in den Fernseher stecken.
 2. Mit der Fernbedienung die Quelle **USB** öffnen und das Video starten.
@@ -271,9 +285,9 @@
 
 > 💡 Probier das einmal in Ruhe aus, bevor der Gottesdienst beginnt. Das Video hat keinen Ton.
 
-<a id="schritt-21"></a>
+<a id="schritt-22"></a>
 
-### 21. Sichern und auf ein anderes Gerät mitnehmen
+### 22. Sichern und auf ein anderes Gerät mitnehmen
 
 1. Oben auf ⋮ tippen, dann auf **Sichern**. Du bekommst eine Datei.
 2. Diese Datei auf das andere Gerät schicken.
