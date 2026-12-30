@@ -1,0 +1,28 @@
+# Stellt den Ordner docs als Webseite bereit
+name: Seite
+on:
+  push:
+    branches: [main]
+    paths: ['docs/**', '.github/workflows/seite.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: seite
+  cancel-in-progress: true
+jobs:
+  seite:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.stand.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: docs
+      - id: stand
+        uses: actions/deploy-pages@v5
