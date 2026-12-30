@@ -52,10 +52,14 @@ export function oeffneGalerie({ el, zeichen, start, nurRahmen = false, jetzt = '
   liste.append(...abschnitte.map(a => a.s), leer, el('p', { className: 'hinweis' }, 'Alle Figuren und Rahmen sind kostenlos und auch kommerziell nutzbar.'));
   const springe = name => { suche.value = ''; filtere(); const a = abschnitte.find(a => a.name === name); liste.scrollTop += a.s.getBoundingClientRect().top - liste.getBoundingClientRect().top; };
   const suche = el('input', { type: 'search', placeholder: nurRahmen ? 'Suchen' : 'Suchen, zum Beispiel Taube', 'aria-label': 'Suchen', oninput: () => { filtere(); liste.scrollTop = 0; } });
+  // Bunte Figuren behalten ihre Farben, alles Einfarbige lässt sich umfärben
+  let farben = 'Alle';
+  const passt = e => farben === 'Alle' || (e.art !== 'foto' && istBunt(e.k) === (farben === 'Bunt'));
+  const schalter = ['Alle', 'Bunt', 'Einfarbig'].map(n => el('button', { 'aria-pressed': n === farben, onclick: () => { farben = n; for (const s of schalter) s.setAttribute('aria-pressed', s.textContent === n); filtere(); liste.scrollTop = 0; } }, n));
   function filtere() {
     const w = glatt(suche.value).split(/\s+/).filter(Boolean);
-    for (const { k, such } of kacheln) k.hidden = !w.every(x => such.includes(x));
-    for (const a of abschnitte) a.s.hidden = !a.s.querySelector('.fig:not([hidden])');
+    for (const { e, k, such } of kacheln) k.hidden = !passt(e) || !w.every(x => such.includes(x));
+    for (const a of abschnitte) { a.s.hidden = !a.s.querySelector('.fig:not([hidden])'); if (a.chip) a.chip.hidden = !kacheln.some(({ e, k }) => passt(e) && a.s.contains(k)); }
     leer.hidden = kacheln.some(({ k }) => !k.hidden);
   }
   const los = el('button', { className: 'haupt', onclick: nimm });
@@ -82,7 +86,7 @@ export function oeffneGalerie({ el, zeichen, start, nurRahmen = false, jetzt = '
   };
   const fenster = el('div', { className: 'galerie', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Galerie', tabIndex: -1 },
     el('div', { className: 'galeriekopf' }, suche, el('button', { 'aria-label': 'Schließen', onclick: () => schliesse() }, zeichen('<path d="M6 6l12 12M18 6 6 18"/>'))),
-    ...(nurRahmen ? [] : [el('div', { className: 'chips' }, ...abschnitte.map(a => el('button', { onclick: () => springe(a.name) }, a.name)))]),
+    ...(nurRahmen ? [] : [el('div', { className: 'schalter', role: 'group', 'aria-label': 'Farben' }, ...schalter), el('div', { className: 'chips' }, ...abschnitte.map(a => a.chip = el('button', { onclick: () => springe(a.name) }, a.name)))]),
     liste, datei, el('div', { className: 'galeriefuss' }, los));
   document.body.append(fenster); zeige(); fenster.focus(); addEventListener('keydown', taste, true);
   if (start) springe(start);

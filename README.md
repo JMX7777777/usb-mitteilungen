@@ -172,7 +172,7 @@
 ### 12. Aus über 700 Figuren aussuchen
 
 1. Bei **Hinzufügen** auf **Figuren** tippen. Die Galerie öffnet sich über den ganzen Bildschirm.
-2. Einfach scrollen oder oben suchen, zum Beispiel „Taube“, „Kaffee“ oder „Pfeil“.
+2. Einfach scrollen oder oben suchen, zum Beispiel „Taube“, „Kaffee“ oder „Pfeil“. Mit **Bunt** oder **Einfarbig** siehst du nur eine Sorte.
 3. Eine oder mehrere Figuren antippen, dann **Einfügen**.
 
 > 💡 Bunte Figuren behalten ihre Farben. Bei einfarbigen und bei der Deko kannst du die Farbe ändern. Alle sind kostenlos und auch kommerziell nutzbar.

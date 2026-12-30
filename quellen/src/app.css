@@ -196,6 +196,7 @@ canvas.probe { width: 100%; height: auto; }
 .galerie { position: fixed; inset: 0; z-index: 10; background: var(--grund); display: flex; flex-direction: column; outline: 0; animation: g-auf .22s ease-out; }
 @keyframes g-auf { from { transform: translateY(30px); opacity: 0; } }
 .galeriekopf { display: flex; gap: 8px; padding: calc(12px + env(safe-area-inset-top)) 16px 8px; } .galeriekopf input { flex: 1; min-width: 0; border-radius: 99px; padding-inline: 20px; font-size: 16px; } .galeriekopf button { border-radius: 50%; width: 46px; height: 46px; padding: 0; display: grid; place-items: center; flex: none; }
+.schalter { display: flex; gap: 4px; margin: 2px 16px 8px; padding: 4px; border-radius: 99px; background: var(--flaeche); flex: none; } .schalter button { flex: 1; border-radius: 99px; background: none; padding: 9px 6px; } .schalter button[aria-pressed=true] { background: var(--hell); color: #1b2005; } @media (min-width: 951px) { .schalter { width: 420px; } }
 .chips { display: flex; gap: 7px; overflow-x: auto; padding: 4px 16px 10px; scrollbar-width: none; flex: none; } .chips button { flex: none; border-radius: 99px; padding: 8px 15px; font-size: 14px; }
 .galerieliste { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 0 16px 20px; } .galerieliste h3 { font-size: 18px; font-weight: 800; padding: 14px 0 8px; }
 .figuren { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 9px; } .figuren.gross { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
