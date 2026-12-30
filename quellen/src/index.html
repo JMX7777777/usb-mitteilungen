@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<title>U.M – USB-Mitteilungen</title>
+<!--KOPF-->
+<style>/*CSS*/</style>
+</head>
+<body>
+<header>
+  <h1>U.M <small>USB-Mitteilungen</small></h1>
+  <button id="mehr" aria-label="Menü" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5h.01M12 12h.01M12 19h.01"/></svg></button>
+  <div id="menue"><button id="sichern">Sichern</button><button id="laden">Laden</button><button id="tour">Tour</button><a id="anleitung" target="_blank" rel="noopener">Anleitung</a></div>
+  <input type="file" id="ladewahl" accept=".ansagen,.json" hidden>
+  <button id="erstellen" class="haupt" aria-label="Video erstellen"><span class="lang">Video erstellen</span><span class="kurz">Erstellen</span></button>
+</header>
+<main>
+  <nav aria-label="Themen">
+    <div id="liste"></div>
+    <button id="neu" aria-label="Neues Thema"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Neues Thema</span></button>
+  </nav>
+  <section class="mitte">
+    <div id="versteckt" hidden><span>Dieses Thema ist ausgeblendet und kommt nicht ins Video.</span><button id="zeigen">Einblenden</button></div>
+    <div id="buehne"><canvas id="leinwand" width="1920" height="1080"></canvas><div id="ebene"></div></div>
+    <div class="knoepfe">
+      <button id="spielen" aria-label="Vorschau abspielen"></button>
+      <button id="voll" aria-label="Vollbild" title="Vollbild"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+      <button id="zurueck" aria-label="Rückgängig" title="Rückgängig (Strg+Z)" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5M4 9h10a5.500 5.500 0 0 1 0 11h-3"/></svg></button>
+      <button id="vor" aria-label="Wiederholen" title="Wiederholen (Strg+Y)" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 14 5-5-5-5M20 9H10a5.500 5.500 0 0 0 0 11h3"/></svg></button>
+      <span id="dauer"></span>
+    </div>
+    <p id="warnung" role="status"></p>
+    <p id="meldung" role="alert"></p>
+  </section>
+  <aside>
+    <div role="tablist" id="reiter"></div>
+    <div id="felder"></div>
+  </aside>
+</main>
+<div id="export" hidden role="dialog" aria-modal="true" aria-labelledby="exporttitel">
+  <div class="kasten">
+    <h2 id="exporttitel"></h2>
+    <progress id="balken" max="1" value="0"></progress>
+    <div id="exporttext"></div>
+    <p id="exportmeldung" role="alert"></p>
+    <div id="exportknoepfe"></div>
+  </div>
+</div>
+<!--VORGABE--><script>/*JS*/</script>
+</body>
+</html>

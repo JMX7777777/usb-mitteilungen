@@ -1,0 +1,267 @@
+# U.M – USB-Mitteilungen
+
+**Ansagen für die Gemeinde als bewegtes Video, in ein paar Minuten auf dem Handy oder Laptop gemacht.** Auf den USB-Stick speichern, in den Fernseher stecken, fertig. Kostenlos, ohne Anmeldung und nach dem ersten Öffnen auch ohne Internet.
+
+## ▶ [U.M jetzt öffnen](https://jmx7777777.github.io/usb-mitteilungen/)
+
+📖 [Anleitung auch als Seite fürs Handy](https://jmx7777777.github.io/usb-mitteilungen/anleitung/)
+
+![U.M am Laptop](docs/anleitung/bilder/laptop.webp)
+
+## In 5 Schritten zum ersten Video
+
+1. [U.M öffnen](#schritt-1) und Name und Logo eurer Gemeinde eintragen
+2. Ein Thema wählen und auf „Einblenden“ tippen
+3. Einen Look aussuchen und die Texte schreiben
+4. Auf „Erstellen“ tippen
+5. Auf den USB-Stick speichern und am Fernseher „Wiederholen“ einschalten
+
+## Anleitung
+
+1. [U.M öffnen](#schritt-1)
+2. [Name und Logo eurer Gemeinde](#schritt-2)
+3. [Ein Thema wählen](#schritt-3)
+4. [Einen Look aussuchen](#schritt-4)
+5. [Texte schreiben](#schritt-5)
+6. [Fotos einladen](#schritt-6)
+7. [Alles verschieben, größer ziehen und drehen](#schritt-7)
+8. [Schrift, Effekt und Bewegung](#schritt-8)
+9. [Texte, Bilder und Figuren dazusetzen](#schritt-9)
+10. [Den Hintergrund ändern](#schritt-10)
+11. [Kostenlose Bilder und Videos finden](#schritt-11)
+12. [Ebenen: was liegt vorn, was hinten?](#schritt-12)
+13. [„Next Steps“ und die Farben ändern](#schritt-13)
+14. [Das Video erstellen](#schritt-14)
+15. [Auf den USB-Stick speichern](#schritt-15)
+16. [Am Fernseher abspielen](#schritt-16)
+17. [Sichern und auf ein anderes Gerät mitnehmen](#schritt-17)
+18. [Hilfe, wenn etwas nicht klappt](#hilfe)
+
+<a id="schritt-1"></a>
+
+### 1. U.M öffnen
+
+1. Öffne **[jmx7777777.github.io/usb-mitteilungen/](https://jmx7777777.github.io/usb-mitteilungen/)** im Browser. Mehr brauchst du nicht, es gibt keine Anmeldung und kein Konto.
+2. **Android:** In Chrome auf ⋮ tippen, dann „App installieren“ oder „Zum Startbildschirm hinzufügen“.
+3. **iPhone:** In Safari auf „Teilen“ tippen, dann „Zum Home-Bildschirm“.
+4. **Laptop:** In Chrome oder Edge rechts in der Adresszeile auf das Symbol zum Installieren klicken.
+
+> 💡 Die Bilder hier zeigen das Handy. Am Laptop sind es dieselben Knöpfe, nur stehen die fünf Symbole Thema, Ebenen, Aussehen, Gemeinde und Video rechts oben statt unten. Nach dem ersten Öffnen läuft U.M auch ohne Internet, nur diese Anleitung braucht eine Verbindung.
+
+<a id="schritt-2"></a>
+
+### 2. Name und Logo eurer Gemeinde
+
+1. Unten auf **Gemeinde** tippen.
+2. Name und Ort eintragen.
+3. **Logo auswählen** und ein Bild vom Gerät nehmen.
+
+> 💡 Am besten ist ein PNG mit durchsichtigem Hintergrund. Das machst du nur einmal, U.M merkt es sich.
+
+<img src="docs/anleitung/bilder/gemeinde.webp" width="300" alt="Name und Logo eurer Gemeinde">
+
+<a id="schritt-3"></a>
+
+### 3. Ein Thema wählen
+
+1. Oben in der Reihe ein Thema antippen, zum Beispiel Youth Ministries. Mit **+** am Ende der Reihe kommt ein neues dazu.
+2. Auf **Einblenden** tippen. Nur Themen mit offenem Auge kommen ins Video.
+
+> 💡 Mit den Pfeilen neben dem Auge änderst du die Reihenfolge.
+
+<img src="docs/anleitung/bilder/thema.webp" width="300" alt="Ein Thema wählen">
+
+<a id="schritt-4"></a>
+
+### 4. Einen Look aussuchen
+
+1. Unten auf **Thema** tippen und die Looks zur Seite wischen.
+2. Einen antippen. Das Bild ändert sich sofort, deine Texte bleiben.
+
+> 💡 Keine Idee? **Überrasch mich** sucht einen aus. Mit dem Pfeil nach links unter dem Bild nimmst du jeden Schritt zurück.
+
+<img src="docs/anleitung/bilder/looks.webp" width="300" alt="Einen Look aussuchen">
+
+<a id="schritt-5"></a>
+
+### 5. Texte schreiben
+
+1. Bei **Titel** steht das Große, zum Beispiel „Youth Night“.
+2. Darunter kommen Tag, Uhrzeit und Ort. Die erste Zeile wird farbig hervorgehoben.
+
+> 💡 Kurz ist besser. Von hinten im Raum liest man höchstens vier Zeilen gut.
+
+<img src="docs/anleitung/bilder/text.webp" width="300" alt="Texte schreiben">
+
+<a id="schritt-6"></a>
+
+### 6. Fotos einladen
+
+1. Etwas nach unten wischen bis **Fotos**.
+2. **Fotos auswählen** antippen und ein oder mehrere Bilder nehmen.
+3. Darunter bei **Anordnung** aussuchen, wie sie erscheinen: groß, als Collage, rund oder im Handy.
+
+> 💡 Frag die Menschen auf den Fotos vorher, ob sie einverstanden sind. Bei Kindern und Jugendlichen fragst du die Eltern.
+
+<img src="docs/anleitung/bilder/foto.webp" width="300" alt="Fotos einladen">
+
+<a id="schritt-7"></a>
+
+### 7. Alles verschieben, größer ziehen und drehen
+
+1. Direkt im Bild auf einen Text, ein Foto oder das Logo tippen und mit dem Finger schieben.
+2. Am **weißen Punkt** an der Ecke ziehst du größer oder kleiner.
+3. Am **grünen Punkt** drehst du.
+
+> 💡 Etwas verrutscht? Ganz unten auf **Automatisch anordnen** tippen, dann steht es wieder richtig.
+
+<img src="docs/anleitung/bilder/schieben.webp" width="300" alt="Alles verschieben, größer ziehen und drehen">
+
+<a id="schritt-8"></a>
+
+### 8. Schrift, Effekt und Bewegung
+
+1. Einen Text im Bild antippen. Unten erscheinen seine Einstellungen.
+2. **Schrift** und **Effekt** auswählen, zum Beispiel Neon oder 3D.
+3. **Auftritt** bestimmt, wie der Text hereinkommt, **Bewegung**, was er danach macht.
+4. Zum Schluss auf **Fertig** tippen.
+
+> 💡 Die Knöpfe zeigen schon, was passiert. Mit **Eigene Schrift hinzufügen** lädst du eine Schrift dazu. Prüfe vorher, ob ihre Lizenz Videos erlaubt.
+
+<img src="docs/anleitung/bilder/bewegung.webp" width="300" alt="Schrift, Effekt und Bewegung">
+
+<a id="schritt-9"></a>
+
+### 9. Texte, Bilder und Figuren dazusetzen
+
+1. Bei **Hinzufügen** auf Text, Bild oder eine Figur wie Herz oder Stern tippen.
+2. Das neue Teil liegt in der Mitte. Schieb es, wohin du willst.
+
+<img src="docs/anleitung/bilder/hinzufuegen.webp" width="300" alt="Texte, Bilder und Figuren dazusetzen">
+
+<a id="schritt-10"></a>
+
+### 10. Den Hintergrund ändern
+
+1. Bei **Hinzufügen** auf **Hintergrund** tippen.
+2. Eine Art aussuchen, zum Beispiel Wellen oder Formen.
+3. Für ein eigenes Foto **Eigenes Bild**, für einen bewegten Hintergrund **Eigenes Video** antippen. U.M nimmt die ersten 12 Sekunden und macht daraus eine Schleife.
+4. Mit **Abdunkeln** wird die Schrift auf eigenen Bildern besser lesbar.
+
+> 💡 Ein eigenes Video braucht etwa 20 Sekunden zum Vorbereiten, auf dem Handy auch länger. Ein oder zwei reichen, sonst wird es viel zu speichern.
+
+<img src="docs/anleitung/bilder/hintergrund.webp" width="300" alt="Den Hintergrund ändern">
+
+<a id="schritt-11"></a>
+
+### 11. Kostenlose Bilder und Videos finden
+
+1. Auf **Kostenlose Bilder und Videos finden** tippen.
+2. Unsplash hat Fotos, Pexels hat Fotos und Videos. Dort herunterladen, danach in U.M auswählen.
+
+> 💡 Beide erlauben die kostenlose Nutzung, auch bearbeitet. Nimm nichts von „Unsplash+“ und keine Anzeigen, die kosten Geld. Vorsicht bei erkennbaren Personen, Marken und Kunstwerken.
+
+<img src="docs/anleitung/bilder/freie-bilder.webp" width="300" alt="Kostenlose Bilder und Videos finden">
+
+<a id="schritt-12"></a>
+
+### 12. Ebenen: was liegt vorn, was hinten?
+
+1. Unten auf **Ebenen** tippen. Was oben in der Liste steht, liegt vorn.
+2. Mit den Pfeilen nach vorn oder hinten holen, mit dem Auge ausblenden. Antippen öffnet die Einstellungen.
+
+<img src="docs/anleitung/bilder/ebenen.webp" width="300" alt="Ebenen: was liegt vorn, was hinten?">
+
+<a id="schritt-13"></a>
+
+### 13. „Next Steps“ und die Farben ändern
+
+1. Unten auf **Aussehen** tippen.
+2. Bei **Text der Spalte** etwas Eigenes schreiben, zum Beispiel „Willkommen“.
+3. Darunter die Spalte rechts, links oder ganz weglassen, und die Farbwelt für alle Themen wählen.
+
+> 💡 Mit **Eigene Farben** nimmst du die Farben eurer Gemeinde.
+
+<img src="docs/anleitung/bilder/aussehen.webp" width="300" alt="„Next Steps“ und die Farben ändern">
+
+<a id="schritt-14"></a>
+
+### 14. Das Video erstellen
+
+1. Unten auf **Video** tippen.
+2. Die Länge eintragen. 30 Minuten passen gut vor und nach dem Gottesdienst.
+3. Oben auf **Erstellen** tippen. U.M zeigt, was ins Video kommt und was noch fehlt. Dann **Jetzt erstellen**.
+
+> 💡 Mit dem Dreieck unter dem Bild siehst du dir vorher alles an. Lass U.M offen, bis das Video fertig ist.
+
+<img src="docs/anleitung/bilder/video.webp" width="300" alt="Das Video erstellen">
+
+<a id="schritt-15"></a>
+
+### 15. Auf den USB-Stick speichern
+
+1. **Laptop:** Stick einstecken, **Speichern** antippen und den Stick als Ort wählen.
+2. **Android:** **Speichern** antippen. Dann einen USB-C-Stick einstecken und das Video in der Dateien-App vom Ordner „Downloads“ auf den Stick kopieren.
+3. **iPhone:** **Teilen** antippen, dann „In Dateien sichern“, und den Stick wählen.
+4. Den Stick immer erst auswerfen, dann abziehen.
+
+> 💡 Ein Video von 30 Minuten ist ungefähr 0,8 GB groß. Ein Stick mit 8 GB reicht locker.
+
+<img src="docs/anleitung/bilder/fertig.webp" width="300" alt="Auf den USB-Stick speichern">
+
+<a id="schritt-16"></a>
+
+### 16. Am Fernseher abspielen
+
+1. Den Stick in den Fernseher stecken.
+2. Mit der Fernbedienung die Quelle **USB** öffnen und das Video starten.
+3. Im Menü des Players **Wiederholen** einschalten (manchmal „Loop“, „Repeat“ oder ein Symbol mit zwei Pfeilen). Dann beginnt es von selbst neu.
+
+> 💡 Probier das einmal in Ruhe aus, bevor der Gottesdienst beginnt. Das Video hat keinen Ton.
+
+<a id="schritt-17"></a>
+
+### 17. Sichern und auf ein anderes Gerät mitnehmen
+
+1. Oben auf ⋮ tippen, dann auf **Sichern**. Du bekommst eine Datei.
+2. Diese Datei auf das andere Gerät schicken.
+3. Dort U.M öffnen, ⋮ antippen und mit **Laden** die Datei auswählen.
+
+> 💡 Sichere auch ab und zu ohne Gerätewechsel. Wer im Browser alle Daten löscht, löscht sonst auch die Ansagen. Am Laptop stehen die Knöpfe direkt oben.
+
+<img src="docs/anleitung/bilder/menue.webp" width="300" alt="Sichern und auf ein anderes Gerät mitnehmen">
+
+<a id="hilfe"></a>
+
+## Hilfe, wenn etwas nicht klappt
+
+**Der Fernseher zeigt den Stick oder das Video nicht.**  
+Probiere einen anderen USB-Anschluss am Fernseher. Hilft das nicht, den Stick am Laptop neu formatieren, als FAT32 oder exFAT. **Achtung:** Dabei wird alles auf dem Stick gelöscht.
+
+**Das Video hört auf, statt neu zu beginnen.**  
+Am Fernseher ist „Wiederholen“ nicht an. Hat er das nicht, erstelle ein längeres Video. Bis 120 Minuten sind möglich.
+
+**Kann ich etwas kaputt machen?**  
+Nein. Mit dem Pfeil nach links unter dem Bild geht jeder Schritt zurück.
+
+**Es heißt, U.M sei schon in einem anderen Fenster geöffnet.**  
+Schließe das andere Fenster und tippe auf „Neu laden“. So überschreibt sich nichts gegenseitig.
+
+**Dieser Browser kann kein Video erstellen.**  
+Aktualisiere den Browser oder nimm Chrome oder Edge, auf dem iPhone Safari mit einem aktuellen iOS.
+
+**Wo landen meine Fotos und Texte?**  
+Nur auf deinem Gerät, im Speicher deines Browsers. U.M schickt sie nirgendwohin. Die Seite selbst liegt bei GitHub, das beim Öffnen wie jede Website technische Daten wie die IP-Adresse sieht.
+
+**Was kostet U.M?**  
+Nichts.
+
+## Stand
+
+Getestet ist U.M mit automatischen Tests in Microsoft Edge auf Windows, auch mit nachgestellten Handys. Auf echten Android-Handys, iPhones, Macs, Linux-Rechnern und verschiedenen Fernsehern ist es noch nicht getestet. Wenn etwas nicht klappt, [melde es hier](https://github.com/JMX7777777/usb-mitteilungen/issues).
+
+## Für Entwickler
+
+Die fertige App liegt in `docs`, die Quellen in `quellen`. Bauen: `cd quellen`, `npm install`, `node bauen.mjs`. Das Ergebnis landet in `App`.
+
+Die enthaltenen Schriften stehen unter der SIL Open Font License oder der Apache License, siehe [lizenzen.txt](docs/lizenzen.txt).

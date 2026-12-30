@@ -1,0 +1,7 @@
+node_modules/
+.arbeit/
+App/
+quellen/eigene.mjs
+quellen/src/logos/
+U.M.html
+*.mp4

@@ -1,0 +1,17 @@
+{
+  "id": "./",
+  "name": "U.M – USB-Mitteilungen",
+  "short_name": "U.M",
+  "description": "Ansagen der Gemeinde als Video für den Fernseher",
+  "lang": "de",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0D0A24",
+  "theme_color": "#0D0A24",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon-rund.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

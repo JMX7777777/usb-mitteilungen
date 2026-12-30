@@ -1,0 +1,24 @@
+import montserrat from '@fontsource/montserrat/files/montserrat-latin-800-normal.woff2';
+import poppins from '@fontsource/poppins/files/poppins-latin-700-normal.woff2';
+import bebas from '@fontsource/bebas-neue/files/bebas-neue-latin-400-normal.woff2';
+import anton from '@fontsource/anton/files/anton-latin-400-normal.woff2';
+import oswald from '@fontsource/oswald/files/oswald-latin-600-normal.woff2';
+import playfair from '@fontsource/playfair-display/files/playfair-display-latin-800-normal.woff2';
+import dmserif from '@fontsource/dm-serif-display/files/dm-serif-display-latin-400-normal.woff2';
+import abril from '@fontsource/abril-fatface/files/abril-fatface-latin-400-normal.woff2';
+import pacifico from '@fontsource/pacifico/files/pacifico-latin-400-normal.woff2';
+import caveat from '@fontsource/caveat/files/caveat-latin-700-normal.woff2';
+import dancing from '@fontsource/dancing-script/files/dancing-script-latin-700-normal.woff2';
+import marker from '@fontsource/permanent-marker/files/permanent-marker-latin-400-normal.woff2';
+import archivo from '@fontsource/archivo-black/files/archivo-black-latin-400-normal.woff2';
+import raleway from '@fontsource/raleway/files/raleway-latin-800-normal.woff2';
+import space from '@fontsource/space-grotesk/files/space-grotesk-latin-700-normal.woff2';
+import righteous from '@fontsource/righteous/files/righteous-latin-400-normal.woff2';
+import lobster from '@fontsource/lobster/files/lobster-latin-400-normal.woff2';
+import greatvibes from '@fontsource/great-vibes/files/great-vibes-latin-400-normal.woff2';
+import josefin from '@fontsource/josefin-sans/files/josefin-sans-latin-700-normal.woff2';
+import cinzel from '@fontsource/cinzel/files/cinzel-latin-700-normal.woff2';
+import amatic from '@fontsource/amatic-sc/files/amatic-sc-latin-700-normal.woff2';
+import shrikhand from '@fontsource/shrikhand/files/shrikhand-latin-400-normal.woff2';
+
+export const DATEN = { montserrat, poppins, bebas, anton, oswald, playfair, dmserif, abril, pacifico, caveat, dancing, marker, archivo, raleway, space, righteous, lobster, greatvibes, josefin, cinzel, amatic, shrikhand };
