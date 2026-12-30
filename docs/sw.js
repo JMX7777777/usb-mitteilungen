@@ -1,5 +1,5 @@
 // Hält U.M auf dem Gerät bereit, damit es ohne Internet läuft
-const FACH = 'um-9e8f0fe4a2a1', DATEIEN = ['./', 'index.html', 'manifest.json', 'icon-192.png', 'icon-512.png', 'icon-rund.png', 'icon-apfel.png'];
+const FACH = 'um-1c18254a4dd1', DATEIEN = ['./', 'index.html', 'manifest.json', 'icon-192.png', 'icon-512.png', 'icon-rund.png', 'icon-apfel.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(FACH).then(c => c.addAll(DATEIEN.map(d => new Request(d, { cache: 'reload' })))).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(n => Promise.all(n.filter(x => x.startsWith('um-') && x !== FACH).map(x => caches.delete(x)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {

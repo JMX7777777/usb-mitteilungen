@@ -82,7 +82,7 @@ export function griffe({ leinwand, ebene, waehle, setze, fertig, name }) {
     e.setPointerCapture(ev.pointerId);
     const w = festhalten(o), cx = o.ox + o.x + (o.mitte ? 0 : o.b / 2), cy = o.y + (o.mitte ? 0 : o.h / 2);
     const punkt = v => [(v.clientX - r.left) / m, (v.clientY - r.top) / m], [sx, sy] = punkt(ev), griff = ev.target.dataset.griff;
-    zieht = { an: false };
+    zieht = { an: false, ende: () => ende(true) };
     const bewege = v => {
       const [px, py] = punkt(v), dx = px - sx, dy = py - sy;
       if (!zieht.an && Math.hypot(dx, dy) * m < 4) return;
@@ -117,14 +117,16 @@ export function griffe({ leinwand, ebene, waehle, setze, fertig, name }) {
       rand.hidden = !(l < SICHER || t < SICHER || l + o.b > B - SICHER || t + o.h > H - SICHER) || o.key === 'logo';
       setze(o, { ...w, x: l - versatz[0] - o.ox, y: t - versatz[1] });
     };
-    const ende = () => {
+    const ende = abbruch => {
       e.removeEventListener('pointermove', bewege); e.removeEventListener('pointerup', ende); e.removeEventListener('pointercancel', ende);
       hx.hidden = hy.hidden = rand.hidden = true;
       const war = zieht?.an; zieht = null;
-      if (war) fertig();
+      if (war && abbruch !== true) fertig();
     };
     e.addEventListener('pointermove', bewege); e.addEventListener('pointerup', ende); e.addEventListener('pointercancel', ende);
   }
   ebene.addEventListener('pointerdown', e => { if (e.target === ebene) waehle(null, false); });
-  return { zeige(neu, key, an) { orte = neu; gewaehlt = key; ebene.hidden = !an; if (an) passeEbene(); } };
+  // Bricht ein laufendes Ziehen ab und sagt, ob schon etwas bewegt war
+  const abbruch = () => { const war = !!zieht?.an; zieht?.ende(); return war; };
+  return { abbruch, zeige(neu, key, an) { orte = neu; gewaehlt = key; ebene.hidden = !an; if (an) passeEbene(); } };
 }

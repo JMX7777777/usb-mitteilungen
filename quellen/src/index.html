@@ -10,6 +10,10 @@
 <body>
 <header>
   <h1>U.M <small>USB-Mitteilungen</small></h1>
+  <div class="schritte">
+    <button id="zurueck" aria-label="Rückgängig" title="Rückgängig (Strg+Z)" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5M4 9h10a5.500 5.500 0 0 1 0 11h-3"/></svg></button>
+    <button id="vor" aria-label="Wiederholen" title="Wiederholen (Strg+Y)" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 14 5-5-5-5M20 9H10a5.500 5.500 0 0 0 0 11h3"/></svg></button>
+  </div>
   <button id="mehr" aria-label="Menü" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5h.01M12 12h.01M12 19h.01"/></svg></button>
   <div id="menue"><button id="sichern">Sichern</button><button id="laden">Laden</button><button id="tour">Tour</button><a id="anleitung" target="_blank" rel="noopener">Anleitung</a></div>
   <input type="file" id="ladewahl" accept=".ansagen,.json" hidden>
@@ -26,8 +30,11 @@
     <div class="knoepfe">
       <button id="spielen" aria-label="Vorschau abspielen"></button>
       <button id="voll" aria-label="Vollbild" title="Vollbild"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
-      <button id="zurueck" aria-label="Rückgängig" title="Rückgängig (Strg+Z)" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5M4 9h10a5.500 5.500 0 0 1 0 11h-3"/></svg></button>
-      <button id="vor" aria-label="Wiederholen" title="Wiederholen (Strg+Y)" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 14 5-5-5-5M20 9H10a5.500 5.500 0 0 0 0 11h3"/></svg></button>
+      <div class="lupe" role="group" aria-label="Vorschau vergrößern">
+        <button id="kleiner" aria-label="Verkleinern" title="Verkleinern"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+        <button id="ganz" aria-label="Ganzes Bild zeigen" title="Ganzes Bild zeigen"></button>
+        <button id="groesser" aria-label="Vergrößern" title="Vergrößern (Strg und Mausrad oder zwei Finger)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+      </div>
       <span id="dauer"></span>
     </div>
     <p id="warnung" role="status"></p>

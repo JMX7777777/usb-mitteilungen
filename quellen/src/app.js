@@ -3,6 +3,7 @@ import { zeichne, pruefeTexte } from './zeichnen.js';
 import { ladeBilder, raeumeAuf, ladeSchrift } from './bilder.js';
 import { ladeStand, sichereStand, alsDatei, ausDatei, fotoAufnehmen, logoAufnehmen, bildAufnehmen, schriftAufnehmen, filmAufnehmen } from './speicher.js';
 import { griffe, festhalten, skaliere, nameVon } from './griffe.js';
+import { zoom } from './zoom.js';
 import { familie } from './schriftzug.js';
 import { malHintergrund } from './hintergrund.js';
 import { erstelleVideo, speichereIn, kannVideo, KEIN_VIDEO } from './video.js';
@@ -37,6 +38,7 @@ Object.assign(ZEICHEN, {
   foto: '<rect x="3" y="5" width="18" height="15" rx="3"/><circle cx="8.500" cy="10" r="1.500"/><path d="m4 18 5.500-5 4 3.500 2.500-2 4 3.500"/>', grund: '<rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 14c3-3 6-3 9 0s6 3 9 0M3 9c3-3 6-3 9 0s6 3 9 0"/>', schrift: '<path d="M5 7V5h14v2M12 5v14M9 19h6"/>',
   kreis: '<circle cx="12" cy="12" r="8"/>', rechteck: '<rect x="4" y="6" width="16" height="12" rx="2"/>', linie: '<path d="M4 12h16"/>', pfeil: '<path d="M4 12h16M14 6l6 6-6 6"/>', herz: '<path d="M12 20S4 15 4 9.300A4.200 4.200 0 0 1 12 7.500a4.200 4.200 0 0 1 8 1.800C20 15 12 20 12 20z"/>', stern: '<path d="m12 3 2.700 5.800 6.300.7-4.700 4.300 1.300 6.200-5.600-3.200L6.400 20l1.300-6.200L3 9.500l6.300-.7z"/>', sprechblase: '<path d="M4 5h16v11h-9l-4 4v-4H4z"/>',
 });
+ZEICHEN.muell = '<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/>';
 const kachel = (bild, name, tun, mehr = {}) => el('button', { className: 'kachel', onclick: tun, ...mehr }, zeichen(bild), el('span', {}, name));
 const thema = () => z.themen.find(t => t.id === gewaehlt);
 const melde = text => { $('#meldung').textContent = text; };
@@ -131,12 +133,21 @@ function schritt(von, nach) {
   zeigeListe(); zeigeFelder(); zeigeSchritte();
   geaendert(false);
 }
+// Die Ansicht vergrößern. War beim zweiten Finger schon ein Teil verschoben, kommt es zurück.
+let vorFinger = null;
+addEventListener('pointerdown', e => { if (e.isPrimary) vorFinger = auswahl; }, true);
+const lupe = zoom({
+  buehne: $('#buehne'), leinwand: $('#leinwand'), minus: $('#kleiner'), plus: $('#groesser'), stand: $('#ganz'),
+  abbruch: () => { if (anfassen.abbruch()) { schritt(frueher, spaeter); spaeter.pop(); zeigeSchritte(); } if (auswahl !== vorFinger) waehleTeil(vorFinger); },
+});
 $('#zurueck').onclick = () => schritt(frueher, spaeter);
 $('#vor').onclick = () => schritt(spaeter, frueher);
 addEventListener('keydown', e => {
   if (!$('#export').hidden) return;
   if (e.key === 'Escape' && auswahl) return waehleTeil(null);
-  if (!(e.ctrlKey || e.metaKey) || e.target.matches?.('input:not([type=range])')) return;
+  if (e.target.matches?.('input:not([type=range])')) return;
+  if ((e.key === 'Delete' || e.key === 'Backspace') && auswahl && auswahl !== 'grund' && !$('.tour')) { e.preventDefault(); return loesche(auswahl); }
+  if (!(e.ctrlKey || e.metaKey)) return;
   const k = e.key.toLowerCase();
   if (k === 'z' || k === 'y') { e.preventDefault(); k === 'y' || e.shiftKey ? schritt(spaeter, frueher) : schritt(frueher, spaeter); }
 });
@@ -151,6 +162,21 @@ const anfassen = griffe({
   setze: (o, werte) => { setzeTeil(o.key, werte); geaendert(); },
   fertig: () => zeigeFelder(),
 });
+// Löschen: Eigenes verschwindet ganz, Texte werden geleert, was zu jedem Thema gehört, wird nur ausgeblendet
+function loesche(key) {
+  const t = thema(), extra = extraVon(key), n = nameVon({ key }, extra);
+  let hinweis = '';
+  if (extra) { t.extra.splice(t.extra.indexOf(extra), 1); delete t.teile[key]; }
+  else if (key.startsWith('karte')) t.fotos.splice(+key.slice(5), 1);
+  else if (/^z\d/.test(key)) t.zeilen[+key.slice(1)] = '';
+  else if (key === 'titel' || key === 'kontakt') t[key] = '';
+  else if (key === 'qr') t.link = '';
+  else { setzeTeil(key, { weg: true }); hinweis = `${n} ist ausgeblendet${key === 'name' ? '' : ', in allen Themen'}. Unter „Ebenen“ holst du es mit dem Auge zurück.`; }
+  probe = null; if (auswahl === key) auswahl = null;
+  zeigeFelder(); geaendert();
+  if (hinweis) melde(hinweis);
+}
+const muelleimer = (n, key, className) => el('button', { className, title: 'Löschen', 'aria-label': `${n} löschen`, onclick: e => { e.stopPropagation(); loesche(key); } }, zeichen(ZEICHEN.muell));
 function waehleTeil(key) {
   probe = null;
   auswahl = key;
@@ -242,6 +268,7 @@ const zeig = (klasse, schrift) => el('span', { className: `zeig ${klasse}`, 'ari
 const mitZeig = (o, art) => Object.entries(o).map(([k, n]) => [k, n, zeig(`${art}-${k}`)]);
 
 function waehle(id) {
+  if (id !== gewaehlt) lupe.ganz();
   gewaehlt = id; reiter = 'Thema'; auswahl = null; probe = null;
   if (start !== null) spiele(false);
   zeigeListe(); zeigeFelder(); zeigeDauer(); aktualisiere();
@@ -298,7 +325,7 @@ const SEITEN = {
         ondragleave: e => e.currentTarget.classList.remove('drueber'),
         ondrop: e => { e.preventDefault(); e.currentTarget.classList.remove('drueber'); nimmFotos([...e.dataTransfer.files]); } },
       el('div', { id: 'fotos' }, ...t.fotos.map((f, i) => el('div', { className: 'foto' }, el('img', { src: f, alt: `Foto ${i + 1}` }),
-        el('button', { 'aria-label': `Foto ${i + 1} entfernen`, onclick: () => { t.fotos.splice(i, 1); zeigeFelder(); geaendert(); } }, '×')))),
+        el('button', { 'aria-label': `Foto ${i + 1} entfernen`, onclick: () => { t.fotos.splice(i, 1); zeigeFelder(); geaendert(); } }, zeichen(ZEICHEN.muell))))),
       dateien, el('button', { onclick: () => dateien.click() }, 'Fotos auswählen'), el('p', { className: 'hinweis nurmaus' }, 'oder hierher ziehen'))),
       dazu(true),
       quellen(),
@@ -316,7 +343,7 @@ const SEITEN = {
         z.themen.splice(i, 1);
         waehle(z.themen[Math.min(i, z.themen.length - 1)]?.id);
         geaendert();
-      } }, 'Thema löschen'),
+      } }, zeichen(ZEICHEN.muell), 'Thema löschen'),
     ];
   },
   Ebenen: () => thema() ? [
@@ -393,7 +420,8 @@ function zeigeEbenen() {
     return el('div', { className: `ebene${e.weg ? ' aus' : ''}` },
       el('button', { className: 'name', onclick: () => waehleTeil(e.key) }, n, ...(text ? [el('small', {}, text)] : e.alle ? [el('small', {}, 'in allen Themen')] : [])),
       knopf(n, 'nach vorn', ZEICHEN.auf, () => tausche(i, 1), i === ebenen.length - 1), knopf(n, 'nach hinten', ZEICHEN.ab, () => tausche(i, -1), i === 0),
-      knopf(n, e.weg ? 'einblenden' : 'ausblenden', e.weg ? ZEICHEN.aus : ZEICHEN.an, () => { e.weg = !e.weg; setzeTeil(e.key, { weg: e.weg }); zeigeEbenen(); geaendert(); }));
+      knopf(n, e.weg ? 'einblenden' : 'ausblenden', e.weg ? ZEICHEN.aus : ZEICHEN.an, () => { e.weg = !e.weg; setzeTeil(e.key, { weg: e.weg }); zeigeEbenen(); geaendert(); }),
+      ...(extraVon(e.key) || e.key.startsWith('karte') ? [muelleimer(n, e.key, 'klein')] : []));
   }).reverse(), el('div', { className: 'ebene' }, el('button', { className: 'name', onclick: () => waehleTeil('grund') }, 'Hintergrund')));
 }
 
@@ -445,7 +473,7 @@ function teilSeite() {
   const inhalt = extra ? extra.text : key === 'spalte' ? z.rechts.titel : zeile >= 0 ? t.zeilen[zeile] : t[key];
   const regler = (name, min, max, wert, tun) => el('label', {}, name, el('input', { type: 'range', min, max, step: 1, value: Math.round(wert), oninput: e => tun(Number(e.target.value)) }));
   const jetzt = () => orte.find(o => o.key === key), groesse = o => o.g && o.art !== 'figur' ? o.g : o.art === 'figur' || o.art === 'bild' ? o.b / 4 : o.f * 100;
-  const seite = [el('div', { className: 'teilkopf' }, el('strong', {}, nameVon({ key }, extra)), el('button', { onclick: () => waehleTeil(null) }, 'Fertig'))];
+  const seite = [el('div', { className: 'teilkopf' }, el('strong', {}, nameVon({ key }, extra)), muelleimer(nameVon({ key }, extra), key, 'muell'), el('button', { onclick: () => waehleTeil(null) }, 'Fertig'))];
   if (text) {
     const datei = el('input', { type: 'file', id: 'schriftwahl', accept: '.ttf,.otf,.woff,.woff2', hidden: true, onchange: async e => {
       try { const s = await schriftAufnehmen(e.target.files[0]); z.schriften.push(s); await ladeBilder(z, bilder); neu({ schrift: s.id }); } catch (f) { melde(f.message); }
@@ -475,8 +503,7 @@ function teilSeite() {
   seite.push(wahl('Bewegung', mitZeig(bewegungen, 'b'), roh.bew ?? (key.startsWith('karte') ? 'schweben' : 'ruhig'), w => bewege({ bew: w }), 'drei'),
     el('button', { className: 'breit abstand', onclick: () => { probe = performance.now(); } }, 'Bewegung ansehen'),
     el('label', {}, 'Deckkraft', el('input', { type: 'range', min: 5, max: 100, value: Math.round((roh.deck ?? 1) * 100), oninput: e => setze({ deck: e.target.value / 100 }) })));
-  if (extra) seite.push(el('button', { className: 'loeschen', onclick: () => { t.extra.splice(t.extra.indexOf(extra), 1); delete t.teile[key]; auswahl = null; zeigeFelder(); geaendert(); } }, `${nameVon({ key }, extra)} löschen`));
-  else seite.push(el('button', { className: 'breit', onclick: () => { for (const k of ['x', 'y', 'b', 'g', 'f', 'd']) if (alle[key]) delete alle[key][k]; zeigeFelder(); geaendert(); } }, 'Automatisch anordnen'));
+  if (!extra) seite.push(el('button', { className: 'breit', onclick: () => { for (const k of ['x', 'y', 'b', 'g', 'f', 'd']) if (alle[key]) delete alle[key][k]; zeigeFelder(); geaendert(); } }, 'Automatisch anordnen'));
   return seite;
 }
 
@@ -626,7 +653,7 @@ $('#zeigen').onclick = () => { thema().sichtbar = true; zeigeListe(); geaendert(
 addEventListener('click', e => { if (e.target.closest?.('button') && matchMedia('(pointer: coarse)').matches) navigator.vibrate?.(8); });
 // ---- Kurze Tour beim ersten Öffnen ----
 const TOUR = [
-  ['#buehne', 'Das ist dein Bild', 'So sieht es später auf dem Fernseher aus. Tippe einen Text an und schieb ihn, wohin du willst.'],
+  ['#buehne', 'Das ist dein Bild', 'So sieht es später auf dem Fernseher aus. Tippe einen Text an und schieb ihn, wohin du willst. Vertan? Der Pfeil oben macht es rückgängig.'],
   ['#liste .gewaehlt', 'Deine Themen', 'Jedes Thema ist eine Ansage. Nur Themen mit offenem Auge kommen ins Video.'],
   ['.looks', 'Such dir einen Look aus', 'Ein Tipp, und alles sieht anders aus. Keine Idee? Dann „Überrasch mich“.'],
   ['#reiter', 'Hier findest du alles', 'Texte und Fotos unter „Thema“, Farben unter „Aussehen“, euren Namen und euer Logo unter „Gemeinde“.'],
@@ -666,7 +693,7 @@ $('#anleitung').href = location.protocol.startsWith('http') ? 'anleitung/' : 'ht
 $('#neu').onclick = () => { const t = neuesThema(); z.themen.push(t); waehle(t.id); geaendert(); $('#felder input').select(); };
 $('#spielen').onclick = () => spiele(start === null);
 $('#voll').hidden = !document.fullscreenEnabled;
-$('#voll').onclick = () => $('#buehne').requestFullscreen();
+$('#voll').onclick = () => { lupe.ganz(); $('#buehne').requestFullscreen(); };
 // Ein danebengefallenes Foto darf die Seite nicht verlassen
 for (const a of ['dragover', 'drop']) addEventListener(a, e => e.preventDefault());
 

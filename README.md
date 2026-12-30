@@ -25,17 +25,19 @@
 5. [Texte schreiben](#schritt-5)
 6. [Fotos einladen](#schritt-6)
 7. [Alles verschieben, größer ziehen und drehen](#schritt-7)
-8. [Schrift, Effekt und Bewegung](#schritt-8)
-9. [Texte, Bilder und Figuren dazusetzen](#schritt-9)
-10. [Den Hintergrund ändern](#schritt-10)
-11. [Kostenlose Bilder und Videos finden](#schritt-11)
-12. [Ebenen: was liegt vorn, was hinten?](#schritt-12)
-13. [„Next Steps“ und die Farben ändern](#schritt-13)
-14. [Das Video erstellen](#schritt-14)
-15. [Auf den USB-Stick speichern](#schritt-15)
-16. [Am Fernseher abspielen](#schritt-16)
-17. [Sichern und auf ein anderes Gerät mitnehmen](#schritt-17)
-18. [Hilfe, wenn etwas nicht klappt](#hilfe)
+8. [Rückgängig machen und zoomen](#schritt-8)
+9. [Etwas löschen](#schritt-9)
+10. [Schrift, Effekt und Bewegung](#schritt-10)
+11. [Texte, Bilder und Figuren dazusetzen](#schritt-11)
+12. [Den Hintergrund ändern](#schritt-12)
+13. [Kostenlose Bilder und Videos finden](#schritt-13)
+14. [Ebenen: was liegt vorn, was hinten?](#schritt-14)
+15. [„Next Steps“ und die Farben ändern](#schritt-15)
+16. [Das Video erstellen](#schritt-16)
+17. [Auf den USB-Stick speichern](#schritt-17)
+18. [Am Fernseher abspielen](#schritt-18)
+19. [Sichern und auf ein anderes Gerät mitnehmen](#schritt-19)
+20. [Hilfe, wenn etwas nicht klappt](#hilfe)
 
 <a id="schritt-1"></a>
 
@@ -78,7 +80,7 @@
 1. Unten auf **Thema** tippen und die Looks zur Seite wischen.
 2. Einen antippen. Das Bild ändert sich sofort, deine Texte bleiben.
 
-> 💡 Keine Idee? **Überrasch mich** sucht einen aus. Mit dem Pfeil nach links unter dem Bild nimmst du jeden Schritt zurück.
+> 💡 Keine Idee? **Überrasch mich** sucht einen aus. Mit dem Pfeil nach links ganz oben nimmst du jeden Schritt zurück.
 
 <img src="docs/anleitung/bilder/looks.webp" width="300" alt="Einen Look aussuchen">
 
@@ -119,7 +121,31 @@
 
 <a id="schritt-8"></a>
 
-### 8. Schrift, Effekt und Bewegung
+### 8. Rückgängig machen und zoomen
+
+1. Oben nimmt der **Pfeil nach links** den letzten Schritt zurück. Der **Pfeil nach rechts** holt ihn wieder.
+2. Unter dem Bild vergrößerst du mit **+** und verkleinerst mit **−**. Auf dem Handy geht es auch mit zwei Fingern: auseinanderziehen zum Vergrößern.
+3. Mit zwei Fingern verschiebst du auch den Ausschnitt.
+4. Auf die **Prozentzahl** tippen zeigt wieder das ganze Bild.
+
+> 💡 Zoomen ändert nur deine Ansicht. Im Video bleibt alles, wie es ist. Am Laptop geht es auch mit Strg und dem Mausrad.
+
+<img src="docs/anleitung/bilder/zoom.webp" width="300" alt="Rückgängig machen und zoomen">
+
+<a id="schritt-9"></a>
+
+### 9. Etwas löschen
+
+1. Im Bild antippen, was weg soll.
+2. Auf den **Mülleimer** neben „Fertig“ tippen.
+
+> 💡 Aus Versehen gelöscht? Der Pfeil nach links ganz oben holt es zurück. Am Laptop geht auch die Taste Entf. Logo und „Next Steps“ verschwinden in allen Themen, unter **Ebenen** holst du sie mit dem Auge zurück. Ein ganzes Thema löschst du unten bei **Thema** mit **Thema löschen**.
+
+<img src="docs/anleitung/bilder/loeschen.webp" width="300" alt="Etwas löschen">
+
+<a id="schritt-10"></a>
+
+### 10. Schrift, Effekt und Bewegung
 
 1. Einen Text im Bild antippen. Unten erscheinen seine Einstellungen.
 2. **Schrift** und **Effekt** auswählen, zum Beispiel Neon oder 3D.
@@ -130,18 +156,18 @@
 
 <img src="docs/anleitung/bilder/bewegung.webp" width="300" alt="Schrift, Effekt und Bewegung">
 
-<a id="schritt-9"></a>
+<a id="schritt-11"></a>
 
-### 9. Texte, Bilder und Figuren dazusetzen
+### 11. Texte, Bilder und Figuren dazusetzen
 
 1. Bei **Hinzufügen** auf Text, Bild oder eine Figur wie Herz oder Stern tippen.
 2. Das neue Teil liegt in der Mitte. Schieb es, wohin du willst.
 
 <img src="docs/anleitung/bilder/hinzufuegen.webp" width="300" alt="Texte, Bilder und Figuren dazusetzen">
 
-<a id="schritt-10"></a>
+<a id="schritt-12"></a>
 
-### 10. Den Hintergrund ändern
+### 12. Den Hintergrund ändern
 
 1. Bei **Hinzufügen** auf **Hintergrund** tippen.
 2. Eine Art aussuchen, zum Beispiel Wellen oder Formen.
@@ -152,9 +178,9 @@
 
 <img src="docs/anleitung/bilder/hintergrund.webp" width="300" alt="Den Hintergrund ändern">
 
-<a id="schritt-11"></a>
+<a id="schritt-13"></a>
 
-### 11. Kostenlose Bilder und Videos finden
+### 13. Kostenlose Bilder und Videos finden
 
 1. Auf **Kostenlose Bilder und Videos finden** tippen.
 2. Unsplash hat Fotos, Pexels hat Fotos und Videos. Dort herunterladen, danach in U.M auswählen.
@@ -163,18 +189,18 @@
 
 <img src="docs/anleitung/bilder/freie-bilder.webp" width="300" alt="Kostenlose Bilder und Videos finden">
 
-<a id="schritt-12"></a>
+<a id="schritt-14"></a>
 
-### 12. Ebenen: was liegt vorn, was hinten?
+### 14. Ebenen: was liegt vorn, was hinten?
 
 1. Unten auf **Ebenen** tippen. Was oben in der Liste steht, liegt vorn.
 2. Mit den Pfeilen nach vorn oder hinten holen, mit dem Auge ausblenden. Antippen öffnet die Einstellungen.
 
 <img src="docs/anleitung/bilder/ebenen.webp" width="300" alt="Ebenen: was liegt vorn, was hinten?">
 
-<a id="schritt-13"></a>
+<a id="schritt-15"></a>
 
-### 13. „Next Steps“ und die Farben ändern
+### 15. „Next Steps“ und die Farben ändern
 
 1. Unten auf **Aussehen** tippen.
 2. Bei **Text der Spalte** etwas Eigenes schreiben, zum Beispiel „Willkommen“.
@@ -184,9 +210,9 @@
 
 <img src="docs/anleitung/bilder/aussehen.webp" width="300" alt="„Next Steps“ und die Farben ändern">
 
-<a id="schritt-14"></a>
+<a id="schritt-16"></a>
 
-### 14. Das Video erstellen
+### 16. Das Video erstellen
 
 1. Unten auf **Video** tippen.
 2. Die Länge eintragen. 30 Minuten passen gut vor und nach dem Gottesdienst.
@@ -196,9 +222,9 @@
 
 <img src="docs/anleitung/bilder/video.webp" width="300" alt="Das Video erstellen">
 
-<a id="schritt-15"></a>
+<a id="schritt-17"></a>
 
-### 15. Auf den USB-Stick speichern
+### 17. Auf den USB-Stick speichern
 
 1. **Laptop:** Stick einstecken, **Speichern** antippen und den Stick als Ort wählen.
 2. **Android:** **Speichern** antippen. Dann einen USB-C-Stick einstecken und das Video in der Dateien-App vom Ordner „Downloads“ auf den Stick kopieren.
@@ -209,9 +235,9 @@
 
 <img src="docs/anleitung/bilder/fertig.webp" width="300" alt="Auf den USB-Stick speichern">
 
-<a id="schritt-16"></a>
+<a id="schritt-18"></a>
 
-### 16. Am Fernseher abspielen
+### 18. Am Fernseher abspielen
 
 1. Den Stick in den Fernseher stecken.
 2. Mit der Fernbedienung die Quelle **USB** öffnen und das Video starten.
@@ -219,9 +245,9 @@
 
 > 💡 Probier das einmal in Ruhe aus, bevor der Gottesdienst beginnt. Das Video hat keinen Ton.
 
-<a id="schritt-17"></a>
+<a id="schritt-19"></a>
 
-### 17. Sichern und auf ein anderes Gerät mitnehmen
+### 19. Sichern und auf ein anderes Gerät mitnehmen
 
 1. Oben auf ⋮ tippen, dann auf **Sichern**. Du bekommst eine Datei.
 2. Diese Datei auf das andere Gerät schicken.
@@ -242,7 +268,7 @@ Probiere einen anderen USB-Anschluss am Fernseher. Hilft das nicht, den Stick am
 Am Fernseher ist „Wiederholen“ nicht an. Hat er das nicht, erstelle ein längeres Video. Bis 120 Minuten sind möglich.
 
 **Kann ich etwas kaputt machen?**  
-Nein. Mit dem Pfeil nach links unter dem Bild geht jeder Schritt zurück.
+Nein. Mit dem Pfeil nach links ganz oben geht jeder Schritt zurück, mit dem Pfeil daneben kommt er wieder.
 
 **Es heißt, U.M sei schon in einem anderen Fenster geöffnet.**  
 Schließe das andere Fenster und tippe auf „Neu laden“. So überschreibt sich nichts gegenseitig.
