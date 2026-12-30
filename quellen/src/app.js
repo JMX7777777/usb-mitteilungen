@@ -4,6 +4,9 @@ import { ladeBilder, raeumeAuf, ladeSchrift } from './bilder.js';
 import { ladeStand, sichereStand, alsDatei, ausDatei, fotoAufnehmen, logoAufnehmen, bildAufnehmen, schriftAufnehmen, filmAufnehmen } from './speicher.js';
 import { griffe, festhalten, skaliere, nameVon } from './griffe.js';
 import { zoom } from './zoom.js';
+import { oeffneGalerie, formName, istBunt, START_RAHMEN } from './galerie.js';
+import { FOTORAHMEN, rahmenHoehe } from './rahmen.js';
+import { DEKO } from './deko.js';
 import { familie } from './schriftzug.js';
 import { malHintergrund } from './hintergrund.js';
 import { erstelleVideo, speichereIn, kannVideo, KEIN_VIDEO } from './video.js';
@@ -26,6 +29,8 @@ function el(art, eigenschaften = {}, ...kinder) {
 }
 const zeichen = pfad => { const s = el('span'); s.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${pfad}</svg>`; return s.firstChild; };
 const ZEICHEN = {
+  galerie: '<circle cx="7" cy="7" r="4"/><path d="m17 3 1.3 2.7 2.9.4-2.1 2 .5 2.9-2.6-1.4-2.6 1.4.5-2.9-2.1-2 2.9-.4zM3 14h8v7H3zM17 21l-3.5-3.6a2 2 0 0 1 3.5-2.2 2 2 0 0 1 3.5 2.2z"/>',
+  rahmen: '<path d="M4 3h16v18H4zM7 6h10v9H7z"/>',
   auf: '<path d="m6 15 6-6 6 6"/>', ab: '<path d="m6 9 6 6 6-6"/>',
   an: '<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
   aus: '<path d="M4 4l16 16M9 5.500A9 9 0 0 1 12 5c6 0 10 7 10 7a17 17 0 0 1-3 3.600M6 7.500A17 17 0 0 0 2 12s4 7 10 7a9 9 0 0 0 4-1"/>',
@@ -329,7 +334,8 @@ const SEITEN = {
       dateien, el('button', { onclick: () => dateien.click() }, 'Fotos auswählen'), el('p', { className: 'hinweis nurmaus' }, 'oder hierher ziehen'))),
       dazu(true),
       quellen(),
-      wahl('Anordnung', Object.entries(ARTEN), t.art, w => { t.art = w; }),
+      wahl('Anordnung', Object.entries(ARTEN), t.art, w => { t.art = w; if (w === 'gross') t.rahmen = ''; }),
+      ...(t.fotos.length ? [el('button', { className: 'breit abstand', onclick: () => galerie({ nurRahmen: true, jetzt: t.rahmen, fertig: e => { t.rahmen = e.rahmen; if (e.rahmen && t.art === 'gross') t.art = 'collage'; zeigeFelder(); geaendert(); } }) }, `Rahmen der Fotos: ${FOTORAHMEN[t.rahmen]?.[0] ?? 'ohne'}`)] : []),
       feld('Name des Themas', t.name, w => { t.name = w; zeigeListe(); }),
       wahl('Textvariante', Object.entries(STILE).map(([k, s]) => [k, s.name, zeig('e-' + s.titel.effekt, s.titel.schrift)]), t.stil || z.stil, w => { t.stil = w; }, 'drei stile'),
       el('button', { className: 'breit abstand', onclick: () => { z.stil = t.stil || z.stil; for (const x of z.themen) x.stil = ''; geaendert(); melde('Diese Textvariante gilt jetzt für alle Themen.'); } }, 'Textvariante für alle Themen nehmen'),
@@ -389,13 +395,45 @@ const SEITEN = {
   },
 };
 // ---- Zusätzliche Teile ----
-function neuesTeil(mehr, lage) {
-  const t = thema(), id = neueId(), L = 1920 - (z.rechts.seite === 'ohne' ? 0 : { schmal: 360, normal: 480, breit: 600 }[z.rechts.breite]);
+const spalteB = () => z.rechts.seite === 'ohne' ? 0 : { schmal: 360, normal: 480, breit: 600 }[z.rechts.breite];
+// Freie Fläche neben der Spalte: linker Rand und Breite
+const flaeche = () => [z.rechts.seite === 'links' ? spalteB() : 0, 1920 - spalteB()];
+function legeTeil(mehr, lage) {
+  const t = thema(), id = neueId(), [links, L] = flaeche();
   t.extra.push({ id, ...mehr });
-  t.teile['e' + id] = { x: (L - lage.b) / 2, y: 420, ...lage };
+  t.teile['e' + id] = { x: links + (L - lage.b) / 2, y: 420, ...lage };
   auswahl = 'e' + id;
+}
+function neuesTeil(mehr, lage) { legeTeil(mehr, lage); zeigeFelder(); geaendert(); }
+function fuegeFormenEin(formen) {
+  const [links, L] = flaeche(), n = formen.length;
+  formen.forEach((form, i) => {
+    if (form.startsWith('r-')) return legeTeil({ form }, { x: 14, y: 14, b: 1892, g: 1052, hinten: true });
+    const [b, g] = DEKO[form]?.slice(2, 4) ?? [260, 260], je = Math.min(n, 4);
+    legeTeil({ form }, { b, g, x: links + L * (i % 4 + 0.5) / je - b / 2, y: Math.min(1060 - g, 540 - g / 2 + (n > 4 ? (Math.floor(i / 4) - 0.5) * 280 : 0)) });
+  });
+  if (n > 1) auswahl = null;
   zeigeFelder(); geaendert();
 }
+async function fuegeFotosEin(rahmen, dateien) {
+  const bilderNeu = []; let fehler = '';
+  for (const d of dateien) { try { bilderNeu.push(await fotoAufnehmen(d)); } catch (e) { fehler = e.message; } }
+  const n = bilderNeu.length;
+  if (n) {
+    // Locker verstreut wie auf einer Pinnwand
+    const [links, L] = flaeche(), reihen = n < 4 ? 1 : n < 13 ? 2 : 3, spalten = Math.ceil(n / reihen), b = Math.round(Math.min(n === 1 ? 460 : 420, L / spalten * 0.8, 900 / reihen / 1.3));
+    await ladeBilder({ ...z, themen: [{ ...thema(), sichtbar: true, extra: bilderNeu.map(bild => ({ bild })) }] }, bilder);
+    bilderNeu.forEach((bild, i) => {
+      const h = rahmenHoehe(rahmen, b, bilder.get(bild) ?? { width: 1, height: 1 }), r = Math.floor(i / spalten), inReihe = Math.min(spalten, n - r * spalten);
+      legeTeil({ bild }, { b, rahmen, x: Math.round(links + L * (i % spalten + 0.5) / inReihe - b / 2), y: Math.round(1080 * (r + 0.5) / reihen - h / 2 + (i % 2 ? 18 : -18)), d: n === 1 ? -4 : [-7, 4, -3, 6, 5, -5][i % 6] });
+    });
+    if (n > 1) auswahl = null;
+    zeigeFelder(); geaendert();
+  }
+  melde(fehler);
+}
+const galerie = mehr => oeffneGalerie({ el, zeichen, foto: bilder.get(thema().fotos[0]), farbe: farbwelt(z, thema()).akzent, ...mehr });
+const einfuegen = start => galerie({ start, fertig: e => e.fotos ? fuegeFotosEin(e.rahmen, e.fotos) : fuegeFormenEin(e.formen) });
 function dazu(mitGrund = false) {
   const datei = el('input', { type: 'file', id: 'bildwahl', accept: 'image/*', hidden: true, onchange: async e => {
     try { const bild = await bildAufnehmen(e.target.files[0]); neuesTeil({ bild }, { b: 420 }); } catch (f) { melde(f.message); }
@@ -404,12 +442,15 @@ function dazu(mitGrund = false) {
     ...(mitGrund ? [kachel(ZEICHEN.grund, 'Hintergrund', () => waehleTeil('grund'), { 'aria-label': 'Hintergrund ändern' })] : []),
     kachel(ZEICHEN.schrift, 'Text', () => neuesTeil({ text: 'Neuer Text' }, { b: 600, g: 64 }), { 'aria-label': 'Textfeld hinzufügen' }),
     kachel(ZEICHEN.foto, 'Bild', () => datei.click(), { 'aria-label': 'Bild hinzufügen' }),
+    kachel(ZEICHEN.galerie, 'Figuren', () => einfuegen(), { 'aria-label': 'Figuren öffnen' }),
+    kachel(ZEICHEN.rahmen, 'Rahmen', () => einfuegen(START_RAHMEN), { 'aria-label': 'Rahmen öffnen' }),
     ...Object.entries(FORMEN).map(([k, n]) => kachel(ZEICHEN[k], n, () => neuesTeil({ form: k }, { b: k === 'linie' || k === 'pfeil' ? 360 : 260, g: k === 'linie' ? 60 : k === 'pfeil' ? 140 : 240, hinten: true })))));
 }
 
 // ---- Ebenen ----
 const ebenenOffen = () => reiter === 'Ebenen' && !auswahl;
 const nameKey = key => nameVon({ key }, extraVon(key));
+const unterName = key => { const x = extraVon(key); return x?.form ? formName(x.form) : FOTORAHMEN[thema().teile[key]?.rahmen]?.[0]; };
 function zeigeEbenen() {
   const t = thema(), liste = $('#ebenen');
   if (!t || !liste) return;
@@ -418,7 +459,7 @@ function zeigeEbenen() {
   liste.replaceChildren(...ebenen.map((e, i) => {
     const n = nameKey(e.key), text = extraVon(e.key)?.text;
     return el('div', { className: `ebene${e.weg ? ' aus' : ''}` },
-      el('button', { className: 'name', onclick: () => waehleTeil(e.key) }, n, ...(text ? [el('small', {}, text)] : e.alle ? [el('small', {}, 'in allen Themen')] : [])),
+      el('button', { className: 'name', onclick: () => waehleTeil(e.key) }, n, ...(text ? [el('small', {}, text)] : unterName(e.key) ? [el('small', {}, unterName(e.key))] : e.alle ? [el('small', {}, 'in allen Themen')] : [])),
       knopf(n, 'nach vorn', ZEICHEN.auf, () => tausche(i, 1), i === ebenen.length - 1), knopf(n, 'nach hinten', ZEICHEN.ab, () => tausche(i, -1), i === 0),
       knopf(n, e.weg ? 'einblenden' : 'ausblenden', e.weg ? ZEICHEN.aus : ZEICHEN.an, () => { e.weg = !e.weg; setzeTeil(e.key, { weg: e.weg }); zeigeEbenen(); geaendert(); }),
       ...(extraVon(e.key) || e.key.startsWith('karte') ? [muelleimer(n, e.key, 'klein')] : []));
@@ -474,6 +515,12 @@ function teilSeite() {
   const regler = (name, min, max, wert, tun) => el('label', {}, name, el('input', { type: 'range', min, max, step: 1, value: Math.round(wert), oninput: e => tun(Number(e.target.value)) }));
   const jetzt = () => orte.find(o => o.key === key), groesse = o => o.g && o.art !== 'figur' ? o.g : o.art === 'figur' || o.art === 'bild' ? o.b / 4 : o.f * 100;
   const seite = [el('div', { className: 'teilkopf' }, el('strong', {}, nameVon({ key }, extra)), muelleimer(nameVon({ key }, extra), key, 'muell'), el('button', { onclick: () => waehleTeil(null) }, 'Fertig'))];
+  const rahmbar = !!extra?.bild || (key.startsWith('karte') && !(t.art === 'handy' && key === 'karte0')), rahmen = rahmbar ? st.rahmen ?? (extra ? '' : t.rahmen) : '';
+  if (rahmbar) {
+    seite.push(el('button', { className: 'breit', 'aria-label': 'Rahmen ändern', onclick: () => galerie({ nurRahmen: true, jetzt: rahmen === 'ohne' ? '' : rahmen, foto: bilder.get(extra ? extra.bild : t.fotos[+key.slice(5)]), fertig: e => neu({ rahmen: e.rahmen || 'ohne' }) }) }, `Rahmen: ${FOTORAHMEN[rahmen]?.[0] ?? 'ohne'}`));
+    if (FOTORAHMEN[rahmen]?.[3]) seite.push(feld('Text auf dem Rahmen', st.notiz ?? '', w => setze({ notiz: w }), { maxLength: 60, placeholder: 'z. B. Sommerfest' }));
+    if (extra && FOTORAHMEN[rahmen]) seite.push(wahl('Welcher Teil des Fotos ist wichtig?', [[0, 'Oben'], [0.5, 'Mitte'], [1, 'Unten']], st.ausschnitt ?? 0.5, w => setzeTeil(key, { ausschnitt: w }), 'drei'));
+  }
   if (text) {
     const datei = el('input', { type: 'file', id: 'schriftwahl', accept: '.ttf,.otf,.woff,.woff2', hidden: true, onchange: async e => {
       try { const s = await schriftAufnehmen(e.target.files[0]); z.schriften.push(s); await ladeBilder(z, bilder); neu({ schrift: s.id }); } catch (f) { melde(f.message); }
@@ -489,7 +536,7 @@ function teilSeite() {
         wahl('Ausrichtung', [['links', 'Linksbündig'], ['mitte', 'Zentriert'], ['rechts', 'Rechtsbündig']], st.aus ?? o?.aus, w => setzeTeil(key, { aus: w }), 'drei')]),
       wahl('Schreibweise', [[false, 'Normal'], [true, 'GROSS']], !!st.gross, w => setzeTeil(key, { gross: w })));
   }
-  if (text || key === 'logo' || extra?.form) seite.push(el('div', { className: 'gruppe zeile' },
+  if (text || key === 'logo' || (extra?.form && !istBunt(extra.form)) || FOTORAHMEN[rahmen]?.[2]) seite.push(el('div', { className: 'gruppe zeile' },
     el('label', {}, 'Farbe', el('input', { type: 'color', value: hexfarbe.test(st.farbe) ? st.farbe : '#ffffff', oninput: e => setze({ farbe: e.target.value }) })),
     el('button', { disabled: !st.farbe, onclick: () => { delete alle[key].farbe; zeigeFelder(); geaendert(); } }, 'Automatisch')));
   ohneRegler = !o;

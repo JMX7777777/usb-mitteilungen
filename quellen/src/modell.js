@@ -1,4 +1,4 @@
-const thema = (id, name, mehr = {}) => ({ id, name, titel: name, zeilen: ['Tag und Uhrzeit eintragen'], kontakt: '', link: '', sichtbar: false, fotos: [], ausschnitt: 0.2, art: 'gross', platz: 'standard', stil: '', teile: {}, extra: [], ordnung: [], grund: null, farbwelt: '', ...mehr });
+const thema = (id, name, mehr = {}) => ({ id, name, titel: name, zeilen: ['Tag und Uhrzeit eintragen'], kontakt: '', link: '', sichtbar: false, fotos: [], ausschnitt: 0.2, art: 'gross', platz: 'standard', stil: '', teile: {}, extra: [], ordnung: [], grund: null, farbwelt: '', rahmen: '', ...mehr });
 
 // Jede Farbwelt: Grund, drei wandernde Lichter, Schrift und Akzent
 export const FARBWELTEN = {

@@ -1,5 +1,8 @@
 import { FILM } from './film.js';
 export { filmAufnehmen } from './film.js';
+import { FIGUREN } from './figuren.js';
+import { DEKO, BILDRAHMEN } from './deko.js';
+import { FOTORAHMEN } from './rahmen.js';
 import { ARTEN, FARBWELTEN, SEITEN, BREITEN, PLAETZE, STILE, EFFEKTE, FORMEN, HINTERGRUENDE, BEWEGUNGEN, TEXTBEWEGUNGEN, AUFTRITTE, TEXTAUFTRITTE, neueId, standardZustand } from './modell.js';
 
 const DB = 'ansagen-werkzeug', FACH = 'stand';
@@ -46,7 +49,7 @@ function heutig(z) {
     const v = standardZustand();
     z.rechts = { ...v.rechts, ...z.rechts };
     for (const k of ['farben', 'stil', 'teile', 'schriften', 'grund']) z[k] ??= v[k];
-    if (Array.isArray(z.themen)) for (const t of z.themen) if (t && typeof t === 'object') { t.platz ??= 'standard'; t.stil ??= ''; t.teile ??= {}; t.extra ??= []; t.ordnung ??= []; t.grund ??= null; t.farbwelt ??= ''; }
+    if (Array.isArray(z.themen)) for (const t of z.themen) if (t && typeof t === 'object') { t.platz ??= 'standard'; t.stil ??= ''; t.teile ??= {}; t.extra ??= []; t.ordnung ??= []; t.grund ??= null; t.farbwelt ??= ''; t.rahmen ??= ''; }
   }
   return z;
 }
@@ -58,10 +61,13 @@ const teile = o => o && typeof o === 'object' && !Array.isArray(o) && Object.val
     : k === 'farbe' ? /^#[0-9a-f]{6}$/i.test(w)
     : k === 'aus' ? ['links', 'mitte', 'rechts'].includes(w)
     : k === 'deck' ? zahl(w, 0.05, 1)
+    : k === 'rahmen' ? w === 'ohne' || Object.hasOwn(FOTORAHMEN, w)
+    : k === 'notiz' ? text(w) && w.length <= 200
+    : k === 'ausschnitt' ? zahl(w, 0, 1)
     : k === 'bew' ? Object.hasOwn(BEWEGUNGEN, w) || Object.hasOwn(TEXTBEWEGUNGEN, w)
     : k === 'rein' ? Object.hasOwn(AUFTRITTE, w) || Object.hasOwn(TEXTAUFTRITTE, w)
     : ['gross', 'hinten', 'weg'].includes(k) && typeof w === 'boolean'));
-const extras = l => Array.isArray(l) && l.every(e => e && text(e.id) && (e.form !== undefined ? Object.hasOwn(FORMEN, e.form) : e.bild !== undefined ? bild(e.bild) : text(e.text)));
+const extras = l => Array.isArray(l) && l.every(e => e && text(e.id) && (e.form !== undefined ? [FORMEN, FIGUREN, DEKO, BILDRAHMEN].some(l => Object.hasOwn(l, e.form)) : e.bild !== undefined ? bild(e.bild) : text(e.text)));
 const grund = g => g && Object.hasOwn(HINTERGRUENDE, g.art) && (g.bild === '' || (g.art === 'film' ? typeof g.bild === 'string' && g.bild.startsWith(FILM) : bild(g.bild))) && zahl(g.staerke, 0, 1) && [0, 1, 2].includes(g.tempo);
 const welt = w => w === 'eigene' || Object.hasOwn(FARBWELTEN, w);
 const eigene = l => Array.isArray(l) && l.every(s => s && text(s.id, s.name, s.daten) && /^[\w-]{1,40}$/.test(s.id) && s.daten.startsWith('data:font/'));
@@ -74,7 +80,7 @@ function gueltig(z) {
     && zahl(z.sekunden, 4, 60) && zahl(z.minuten, 1, 120)
     && (z.logo.bild === '' || bild(z.logo.bild))
     && Array.isArray(z.themen) && z.themen.every(t => t && text(t.id, t.name, t.titel, t.kontakt, t.link) && texte(t.zeilen) && Array.isArray(t.fotos) && t.fotos.every(bild) && Object.hasOwn(ARTEN, t.art) && zahl(t.ausschnitt, 0, 1) && typeof t.sichtbar === 'boolean'
-      && Object.hasOwn(PLAETZE, t.platz) && (t.stil === '' || Object.hasOwn(STILE, t.stil)) && teile(t.teile) && extras(t.extra) && texte(t.ordnung) && (t.grund === null || grund(t.grund)) && (t.farbwelt === '' || welt(t.farbwelt)));
+      && Object.hasOwn(PLAETZE, t.platz) && (t.stil === '' || Object.hasOwn(STILE, t.stil)) && (t.rahmen === '' || Object.hasOwn(FOTORAHMEN, t.rahmen)) && teile(t.teile) && extras(t.extra) && texte(t.ordnung) && (t.grund === null || grund(t.grund)) && (t.farbwelt === '' || welt(t.farbwelt)));
 }
 
 export async function ausDatei(datei) {

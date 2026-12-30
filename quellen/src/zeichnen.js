@@ -4,6 +4,7 @@ import { farbwelt, kontrast, qrLink, stilVon, reihenfolge, BREITEN } from './mod
 import { filmBild } from './film.js';
 import { malHintergrund, verlauf, weich } from './hintergrund.js';
 import { raus, feder, schwung, auftritt, malStueckweise, STUECKWEISE, JE_ZEICHEN } from './bewegung.js';
+import { LUFT, fuelle, gerahmtGemerkt, rahmenHoehe } from './rahmen.js';
 import { schriftzug, figur, messer, schriftart as schrift } from './schriftzug.js';
 
 export const B = 1920, H = 1080;
@@ -113,13 +114,6 @@ function qr(ctx, link, x, y, groesse) {
   return s >= 5;
 }
 
-// Füllt ein Rechteck mit dem Bild, ohne es zu verzerren
-function fuelle(ctx, bild, x, y, b, h, ausschnitt, zoom = 1) {
-  const f = Math.max(b / bild.width, h / bild.height) * zoom;
-  ctx.drawImage(bild, x + (b - bild.width * f) / 2, y + (h - bild.height * f) * ausschnitt, bild.width * f, bild.height * f);
-}
-
-const LUFT = 90; // Platz für den Schatten rund um eine Karte
 function karte(b, h, rund, malen) {
   const c = flaeche(b + 2 * LUFT, h + 2 * LUFT), ctx = c.getContext('2d');
   ctx.save();
@@ -135,8 +129,8 @@ function karte(b, h, rund, malen) {
   return c;
 }
 
-const fotoKarte = (bild, b, h, rund, ausschnitt) => karte(b, h, rund, ctx => fuelle(ctx, bild, 0, 0, b, h, ausschnitt));
-const rundeKarte = (bild, d, ausschnitt) => karte(d, d, d / 2, ctx => {
+const glatteKarte = (bild, b, h, rund, ausschnitt) => karte(b, h, rund, ctx => fuelle(ctx, bild, 0, 0, b, h, ausschnitt));
+const kreisKarte = (bild, d, ausschnitt) => karte(d, d, d / 2, ctx => {
   ctx.beginPath(); ctx.arc(d / 2, d / 2, d / 2 - 10, 0, 7); ctx.clip();
   fuelle(ctx, bild, 0, 0, d, d, ausschnitt);
 });
@@ -176,24 +170,27 @@ function handyKarte(bild, logo, name, ausschnitt, welt) {
 
 // Karten einer Szene: Bild, Mittelpunkt, Drehung in Grad, Nummer des Fotos. Die letzte liegt oben.
 function rohkarten(szene, bilder, logo, name, welt) {
-  const { art, ausschnitt: a } = szene.thema;
+  const { art, ausschnitt: a, rahmen, teile } = szene.thema;
+  // Mit Rahmen, wenn das Thema oder das einzelne Foto einen hat
+  const mit = (bild, nr, b, h, sonst) => { const s = teile['karte' + nr] ?? {}, r = s.rahmen ?? rahmen; return r && r !== 'ohne' ? gerahmtGemerkt(bild, r, { b, h, ausschnitt: a, farbe: s.farbe, akzent: welt.akzent, notiz: s.notiz }) : sonst(); };
+  const fotoKarte = (bild, b, h, rund, a, nr) => mit(bild, nr, b, h, () => glatteKarte(bild, b, h, rund, a)), rundeKarte = (bild, d, a, nr) => mit(bild, nr, d * 0.86, d, () => kreisKarte(bild, d, a));
   const fotos = szene.fotos.map(f => bilder.get(f)).filter(Boolean), [p, q, r] = fotos;
   if (art === 'handy') {
     const liste = [];
-    if (q) liste.push([fotoKarte(q, 330, 420, 30, a), 880, 400, -9, 1]);
-    if (r) liste.push([fotoKarte(r, 330, 400, 30, a), 1290, 760, 10, 2]);
+    if (q) liste.push([fotoKarte(q, 330, 420, 30, a, 1), 880, 400, -9, 1]);
+    if (r) liste.push([fotoKarte(r, 330, 400, 30, a, 2), 1290, 760, 10, 2]);
     liste.push([handyKarte(p, logo, name, a, welt), q ? 1075 : 1060, 560, 4, 0]);
     return liste;
   }
   if (art === 'collage') {
-    if (fotos.length === 1) return [[fotoKarte(p, 600, 720, 36, a), 1060, 580, 3, 0]];
-    if (fotos.length === 2) return [[fotoKarte(q, 420, 520, 32, a), 1210, 390, 6, 1], [fotoKarte(p, 480, 600, 32, a), 960, 660, -4, 0]];
-    if (r) return [[fotoKarte(q, 400, 480, 32, a), 1215, 370, 7, 1], [fotoKarte(r, 400, 340, 32, a), 1200, 850, -5, 2], [fotoKarte(p, 440, 580, 32, a), 930, 590, -4, 0]];
+    if (fotos.length === 1) return [[fotoKarte(p, 600, 720, 36, a, 0), 1060, 580, 3, 0]];
+    if (fotos.length === 2) return [[fotoKarte(q, 420, 520, 32, a, 1), 1210, 390, 6, 1], [fotoKarte(p, 480, 600, 32, a, 0), 960, 660, -4, 0]];
+    if (r) return [[fotoKarte(q, 400, 480, 32, a, 1), 1215, 370, 7, 1], [fotoKarte(r, 400, 340, 32, a, 2), 1200, 850, -5, 2], [fotoKarte(p, 440, 580, 32, a, 0), 930, 590, -4, 0]];
   }
   if (art === 'kreise') {
-    if (fotos.length === 1) return [[rundeKarte(p, 700, a), 1050, 570, 0, 0]];
-    if (fotos.length === 2) return [[rundeKarte(q, 420, a), 1210, 330, 0, 1], [rundeKarte(p, 560, a), 1010, 710, 0, 0]];
-    if (r) return [[rundeKarte(q, 400, a), 1215, 330, 0, 1], [rundeKarte(r, 340, a), 1255, 850, 0, 2], [rundeKarte(p, 540, a), 960, 620, 0, 0]];
+    if (fotos.length === 1) return [[rundeKarte(p, 700, a, 0), 1050, 570, 0, 0]];
+    if (fotos.length === 2) return [[rundeKarte(q, 420, a, 1), 1210, 330, 0, 1], [rundeKarte(p, 560, a, 0), 1010, 710, 0, 0]];
+    if (r) return [[rundeKarte(q, 400, a, 1), 1215, 330, 0, 1], [rundeKarte(r, 340, a, 2), 1255, 850, 0, 2], [rundeKarte(p, 540, a, 0), 960, 620, 0, 0]];
   }
   return [];
 }
@@ -303,7 +300,10 @@ function textTeile(szene, index, plan, z, bilder, welt, { L }, melde) {
       fertig.push({ key, art: 'figur', x: st.x, y: st.y, b: st.b, h: st.g, g: st.g, d: st.d ?? 0, folge, ...zug });
     } else if (e.bild) {
       const b = bilder.get(e.bild);
-      if (b) fertig.push({ key, art: 'bild', x: st.x, y: st.y, b: st.b, h: st.b * b.height / b.width, d: st.d ?? 0, folge, bild: b, rand: 0, strecken: true });
+      if (b && st.rahmen && st.rahmen !== 'ohne') {
+        const roh = Math.min(1200, Math.max(300, Math.ceil(st.b / 300) * 300)), h = rahmenHoehe(st.rahmen, roh, b), c = gerahmtGemerkt(b, st.rahmen, { b: roh, h, ausschnitt: st.ausschnitt, farbe: st.farbe, akzent: welt.akzent, notiz: st.notiz }), k = st.b / (c.width - 2 * LUFT);
+        fertig.push({ key, art: 'bild', x: st.x, y: st.y, b: st.b, h: (c.height - 2 * LUFT) * k, d: st.d ?? 0, folge, bild: c, rand: 0, strecken: true, luft: LUFT * k });
+      } else if (b) fertig.push({ key, art: 'bild', x: st.x, y: st.y, b: st.b, h: st.b * b.height / b.width, d: st.d ?? 0, folge, bild: b, rand: 0, strecken: true });
     } else if (e.text.trim()) text(key, { inhalt: st.gross ? e.text.toUpperCase() : e.text, gewicht: 700, st, f: farbe, folge });
     if (st.hinten && fertig.at(-1)?.key === key) hinten.push(fertig.pop());
   });
@@ -462,7 +462,7 @@ function malTeil(ctx, v, t, { zeit, fotos, texte, phase, still }) {
       ctx.beginPath(); ctx.rect(0, -t.rand, t.b, t.h + 2 * t.rand); ctx.clip();
       ctx.drawImage(t.bild, weg - t.rand, -t.rand);
     } else if (t.stuecke && !still && (stueckweise || JE_ZEICHEN.includes(bew))) malStueckweise(ctx, t, t.gemeinsam ? '' : stueckweise ? rein : '', bew, start, phase, alpha);
-    else if (t.strecken) ctx.drawImage(t.bild, 0, 0, t.b, t.h);
+    else if (t.strecken) { const l = t.luft ?? 0; ctx.drawImage(t.bild, -l, -l, t.b + 2 * l, t.h + 2 * l); }
     else ctx.drawImage(t.bild, -t.rand, -t.rand);
     if (t.pfeil) malPfeil(ctx, v.szene(v.jetzt).w.welt, [t.pfeil[0] - t.x, t.pfeil[1] - t.y], phase);
   });

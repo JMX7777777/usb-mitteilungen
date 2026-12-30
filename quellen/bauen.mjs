@@ -23,5 +23,5 @@ for (const f of fs.readdirSync('src/app')) if (f !== 'sw.js') fs.copyFileSync('s
 const stand = createHash('sha256').update(app).update(lies('src/app/manifest.json')).digest('hex').slice(0, 12);
 fs.writeFileSync('../App/sw.js', lies('src/app/sw.js').replace('/*STAND*/', stand));
 const pakete = [...lies('src/schriften.js').matchAll(/@fontsource\/([\w-]+)/g)].map(m => m[1]);
-fs.writeFileSync('../App/lizenzen.txt', [['U.M', '../LICENSE'], ['qrcode-generator', 'src/qrcode-lizenz.txt'], ...['inter', ...pakete].map(p => ['Schrift ' + p, `node_modules/@fontsource/${p}/LICENSE`])].map(([n, f]) => `${n}\n\n${lies(f)}`).join('\n\n----------\n\n'));
+fs.writeFileSync('../App/lizenzen.txt', [['U.M', '../LICENSE'], ['qrcode-generator', 'src/qrcode-lizenz.txt'], ['Bunte Figuren: Fluent Emoji', 'src/lizenzen/fluent-emoji.txt'], ['Linien-Symbole: Lucide', 'src/lizenzen/lucide.txt'], ['Gefüllte Symbole: Phosphor', 'src/lizenzen/phosphor.txt'], ...['inter', ...pakete].map(p => ['Schrift ' + p, `node_modules/@fontsource/${p}/LICENSE`])].map(([n, f]) => `${n}\n\n${lies(f)}`).join('\n\n----------\n\n'));
 console.log(`App/index.html ${Math.round(app.length / 1024)} KB, Stand ${stand}`);

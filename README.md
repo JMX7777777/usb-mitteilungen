@@ -29,15 +29,17 @@
 9. [Etwas löschen](#schritt-9)
 10. [Schrift, Effekt und Bewegung](#schritt-10)
 11. [Texte, Bilder und Figuren dazusetzen](#schritt-11)
-12. [Den Hintergrund ändern](#schritt-12)
-13. [Kostenlose Bilder und Videos finden](#schritt-13)
-14. [Ebenen: was liegt vorn, was hinten?](#schritt-14)
-15. [„Next Steps“ und die Farben ändern](#schritt-15)
-16. [Das Video erstellen](#schritt-16)
-17. [Auf den USB-Stick speichern](#schritt-17)
-18. [Am Fernseher abspielen](#schritt-18)
-19. [Sichern und auf ein anderes Gerät mitnehmen](#schritt-19)
-20. [Hilfe, wenn etwas nicht klappt](#hilfe)
+12. [Aus über 700 Figuren aussuchen](#schritt-12)
+13. [Fotos in Polaroids und Rahmen setzen](#schritt-13)
+14. [Den Hintergrund ändern](#schritt-14)
+15. [Kostenlose Bilder und Videos finden](#schritt-15)
+16. [Ebenen: was liegt vorn, was hinten?](#schritt-16)
+17. [„Next Steps“ und die Farben ändern](#schritt-17)
+18. [Das Video erstellen](#schritt-18)
+19. [Auf den USB-Stick speichern](#schritt-19)
+20. [Am Fernseher abspielen](#schritt-20)
+21. [Sichern und auf ein anderes Gerät mitnehmen](#schritt-21)
+22. [Hilfe, wenn etwas nicht klappt](#hilfe)
 
 <a id="schritt-1"></a>
 
@@ -167,7 +169,31 @@
 
 <a id="schritt-12"></a>
 
-### 12. Den Hintergrund ändern
+### 12. Aus über 700 Figuren aussuchen
+
+1. Bei **Hinzufügen** auf **Figuren** tippen. Die Galerie öffnet sich über den ganzen Bildschirm.
+2. Einfach scrollen oder oben suchen, zum Beispiel „Taube“, „Kaffee“ oder „Pfeil“.
+3. Eine oder mehrere Figuren antippen, dann **Einfügen**.
+
+> 💡 Bunte Figuren behalten ihre Farben. Bei einfarbigen und bei der Deko kannst du die Farbe ändern. Alle sind kostenlos und auch kommerziell nutzbar.
+
+<img src="docs/anleitung/bilder/figuren.webp" width="300" alt="Aus über 700 Figuren aussuchen">
+
+<a id="schritt-13"></a>
+
+### 13. Fotos in Polaroids und Rahmen setzen
+
+1. Bei **Hinzufügen** auf **Rahmen** tippen und einen aussuchen, zum Beispiel Polaroid, Filmstreifen oder Herz.
+2. Auf **Fotos auswählen** tippen. Du kannst mehrere auf einmal nehmen, U.M verteilt sie im Bild.
+3. Ein Foto antippen, um es zu verschieben, den Rahmen zu ändern oder auf ein Polaroid zu schreiben.
+
+> 💡 Weiter unten in der Galerie stehen Rahmen um das ganze Bild, zum Beispiel mit Konfetti oder Lichtern. Auch die Fotos des Themas bekommen einen Rahmen: unter „Thema“ auf **Rahmen der Fotos** tippen.
+
+<img src="docs/anleitung/bilder/rahmen.webp" width="300" alt="Fotos in Polaroids und Rahmen setzen">
+
+<a id="schritt-14"></a>
+
+### 14. Den Hintergrund ändern
 
 1. Bei **Hinzufügen** auf **Hintergrund** tippen.
 2. Eine Art aussuchen, zum Beispiel Wellen oder Formen.
@@ -178,9 +204,9 @@
 
 <img src="docs/anleitung/bilder/hintergrund.webp" width="300" alt="Den Hintergrund ändern">
 
-<a id="schritt-13"></a>
+<a id="schritt-15"></a>
 
-### 13. Kostenlose Bilder und Videos finden
+### 15. Kostenlose Bilder und Videos finden
 
 1. Auf **Kostenlose Bilder und Videos finden** tippen.
 2. Unsplash hat Fotos, Pexels hat Fotos und Videos. Dort herunterladen, danach in U.M auswählen.
@@ -189,18 +215,18 @@
 
 <img src="docs/anleitung/bilder/freie-bilder.webp" width="300" alt="Kostenlose Bilder und Videos finden">
 
-<a id="schritt-14"></a>
+<a id="schritt-16"></a>
 
-### 14. Ebenen: was liegt vorn, was hinten?
+### 16. Ebenen: was liegt vorn, was hinten?
 
 1. Unten auf **Ebenen** tippen. Was oben in der Liste steht, liegt vorn.
 2. Mit den Pfeilen nach vorn oder hinten holen, mit dem Auge ausblenden. Antippen öffnet die Einstellungen.
 
 <img src="docs/anleitung/bilder/ebenen.webp" width="300" alt="Ebenen: was liegt vorn, was hinten?">
 
-<a id="schritt-15"></a>
+<a id="schritt-17"></a>
 
-### 15. „Next Steps“ und die Farben ändern
+### 17. „Next Steps“ und die Farben ändern
 
 1. Unten auf **Aussehen** tippen.
 2. Bei **Text der Spalte** etwas Eigenes schreiben, zum Beispiel „Willkommen“.
@@ -210,9 +236,9 @@
 
 <img src="docs/anleitung/bilder/aussehen.webp" width="300" alt="„Next Steps“ und die Farben ändern">
 
-<a id="schritt-16"></a>
+<a id="schritt-18"></a>
 
-### 16. Das Video erstellen
+### 18. Das Video erstellen
 
 1. Unten auf **Video** tippen.
 2. Die Länge eintragen. 30 Minuten passen gut vor und nach dem Gottesdienst.
@@ -222,9 +248,9 @@
 
 <img src="docs/anleitung/bilder/video.webp" width="300" alt="Das Video erstellen">
 
-<a id="schritt-17"></a>
+<a id="schritt-19"></a>
 
-### 17. Auf den USB-Stick speichern
+### 19. Auf den USB-Stick speichern
 
 1. **Laptop:** Stick einstecken, **Speichern** antippen und den Stick als Ort wählen.
 2. **Android:** **Speichern** antippen. Dann einen USB-C-Stick einstecken und das Video in der Dateien-App vom Ordner „Downloads“ auf den Stick kopieren.
@@ -235,9 +261,9 @@
 
 <img src="docs/anleitung/bilder/fertig.webp" width="300" alt="Auf den USB-Stick speichern">
 
-<a id="schritt-18"></a>
+<a id="schritt-20"></a>
 
-### 18. Am Fernseher abspielen
+### 20. Am Fernseher abspielen
 
 1. Den Stick in den Fernseher stecken.
 2. Mit der Fernbedienung die Quelle **USB** öffnen und das Video starten.
@@ -245,9 +271,9 @@
 
 > 💡 Probier das einmal in Ruhe aus, bevor der Gottesdienst beginnt. Das Video hat keinen Ton.
 
-<a id="schritt-19"></a>
+<a id="schritt-21"></a>
 
-### 19. Sichern und auf ein anderes Gerät mitnehmen
+### 21. Sichern und auf ein anderes Gerät mitnehmen
 
 1. Oben auf ⋮ tippen, dann auf **Sichern**. Du bekommst eine Datei.
 2. Diese Datei auf das andere Gerät schicken.
@@ -299,4 +325,4 @@ Ideen und Fehler gern [hier melden](https://github.com/JMX7777777/usb-mitteilung
 
 Die fertige App liegt in `docs`, die Quellen in `quellen`. Bauen: `cd quellen`, `npm install`, `node bauen.mjs`. Das Ergebnis landet in `App`.
 
-Die enthaltenen Schriften stehen unter der SIL Open Font License oder der Apache License, siehe [lizenzen.txt](docs/lizenzen.txt).
+Die enthaltenen Schriften stehen unter der SIL Open Font License oder der Apache License. Die Figuren kommen aus Fluent Emoji (MIT, Microsoft), Phosphor Icons (MIT) und Lucide (ISC); Deko und Rahmen sind selbst gezeichnet. `node sammlung.mjs` stellt sie zusammen. Alle Lizenzen: [lizenzen.txt](docs/lizenzen.txt).

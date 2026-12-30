@@ -193,6 +193,16 @@ canvas.probe { width: 100%; height: auto; }
 .konfetti i { position: absolute; top: -20px; width: 10px; height: 16px; border-radius: 3px; }
 @keyframes k-fall { to { transform: translateY(110vh) rotate(720deg); } }
 
+.galerie { position: fixed; inset: 0; z-index: 10; background: var(--grund); display: flex; flex-direction: column; outline: 0; animation: g-auf .22s ease-out; }
+@keyframes g-auf { from { transform: translateY(30px); opacity: 0; } }
+.galeriekopf { display: flex; gap: 8px; padding: calc(12px + env(safe-area-inset-top)) 16px 8px; } .galeriekopf input { flex: 1; min-width: 0; border-radius: 99px; padding-inline: 20px; font-size: 16px; } .galeriekopf button { border-radius: 50%; width: 46px; height: 46px; padding: 0; display: grid; place-items: center; flex: none; }
+.chips { display: flex; gap: 7px; overflow-x: auto; padding: 4px 16px 10px; scrollbar-width: none; flex: none; } .chips button { flex: none; border-radius: 99px; padding: 8px 15px; font-size: 14px; }
+.galerieliste { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 0 16px 20px; } .galerieliste h3 { font-size: 18px; font-weight: 800; padding: 14px 0 8px; }
+.figuren { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 9px; } .figuren.gross { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
+.fig { padding: 12px; min-width: 0; border-radius: 18px; border: 3px solid transparent; font-size: 13px; } .fig canvas { display: block; width: 100%; height: 62px; } .gross .fig canvas { height: 128px; } .fig span { display: block; margin-top: 6px; }
+.fig[aria-pressed=true] { border-color: var(--hell); background: var(--karte2); }
+.galeriefuss { padding: 10px 16px calc(12px + env(safe-area-inset-bottom)); background: var(--flaeche); text-align: center; } .galeriefuss .haupt { width: min(420px, 100%); min-height: 50px; font-size: 16px; } .galeriefuss .haupt:disabled { opacity: .45; }
+@media (prefers-reduced-motion: reduce) { .galerie { animation: none; } }
 @media (hover: none) { .nurmaus { display: none; } }
 /* Handy: Vorschau oben, Menü unten am Daumen, dazwischen wird gewischt */
 @media (max-width: 950px) {

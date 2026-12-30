@@ -1,3 +1,5 @@
+import { FIGUREN, FELD } from './figuren.js';
+import { DEKO, BILDRAHMEN } from './deko.js';
 import { ZEILE } from './text.js';
 import { mische, kontrast } from './modell.js';
 
@@ -59,9 +61,17 @@ export function schriftzug({ zeilen, g, gewicht, schrift, effekt = 'klar', farbe
 
 // Figuren im Feld 0..b, 0..h
 export function figur(form, b, h, farbe) {
+  const eigene = DEKO[form]?.[4] ?? BILDRAHMEN[form]?.[2], aus = Object.hasOwn(FIGUREN, form) && FIGUREN[form][2];
   const rand = 24, bild = new OffscreenCanvas(Math.ceil(b + 2 * rand), Math.ceil(h + 2 * rand)), ctx = bild.getContext('2d');
   ctx.translate(rand, rand);
   ctx.fillStyle = ctx.strokeStyle = farbe; ctx.lineCap = ctx.lineJoin = 'round';
+  if (eigene) { eigene(ctx, b, h, farbe); return { bild, rand }; }
+  if (aus) {
+    const f = FELD[form[0]];
+    ctx.scale(b / f, h / f); ctx.lineWidth = 2;
+    for (const [w, d, regel] of aus) { if (w) ctx.fillStyle = w; form[0] === 'l' ? ctx.stroke(new Path2D(d)) : ctx.fill(new Path2D(d), regel ? 'evenodd' : 'nonzero'); }
+    return { bild, rand };
+  }
   const m = Math.min(b, h);
   ctx.beginPath();
   if (form === 'kreis') ctx.ellipse(b / 2, h / 2, b / 2, h / 2, 0, 0, 7);
