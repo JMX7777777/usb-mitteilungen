@@ -49,6 +49,12 @@ function heutig(z) {
     const v = standardZustand();
     z.rechts = { ...v.rechts, ...z.rechts };
     for (const k of ['farben', 'stil', 'teile', 'schriften', 'grund']) z[k] ??= v[k];
+    // Früher waren Logo, Name und Ort ein Teil: Lage merken, Aussehen an alle drei weitergeben
+    if (z.teile && typeof z.teile === 'object' && !z.teile.marke) {
+      const { x, y, f, d, ...aussehen } = z.teile.logo ?? {}, marke = Object.fromEntries(Object.entries({ x, y, f, d }).filter(([, w]) => w !== undefined));
+      z.teile = { ...z.teile, marke };
+      if (z.teile.logo) { const { schrift, farbe, ...bild } = aussehen; Object.assign(z.teile, { logo: bild, gname: { ...aussehen }, gort: { ...aussehen } }); }
+    }
     if (Array.isArray(z.themen)) for (const t of z.themen) if (t && typeof t === 'object') { t.platz ??= 'standard'; t.stil ??= ''; t.teile ??= {}; t.extra ??= []; t.ordnung ??= []; t.grund ??= null; t.farbwelt ??= ''; t.rahmen ??= ''; }
   }
   return z;

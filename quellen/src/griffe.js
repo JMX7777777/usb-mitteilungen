@@ -1,6 +1,6 @@
 // Anfassen im Bild: Jedes Teil bekommt ein unsichtbares Feld über der Vorschau, das gewählte einen Rahmen mit Griffen.
 const B = 1920, H = 1080, RAND = 70, FANG = 12, SICHER = 40;
-const NAMEN = { logo: 'Logo', spalte: 'Spalte', name: 'Themenname', titel: 'Titel', kontakt: 'Kontakt', qr: 'QR-Code' };
+const NAMEN = { logo: 'Logo', gname: 'Gemeindename', gort: 'Ort', spalte: 'Spalte', name: 'Themenname', titel: 'Titel', kontakt: 'Kontakt', qr: 'QR-Code' };
 export const nameVon = (o, extra) => NAMEN[o.key] ?? (o.key.startsWith('karte') ? `Foto ${+o.key.slice(5) + 1}` : o.key.startsWith('z') ? `Textzeile ${+o.key.slice(1) + 1}` : extra?.form ? 'Figur' : extra?.bild ? 'Bild' : 'Textfeld');
 
 // Aktuelle Lage als speicherbare Werte
@@ -114,7 +114,7 @@ export function griffe({ leinwand, ebene, waehle, setze, fertig, name }) {
       if (ry) hy.style.top = ry[1] * m + 'px';
       // Nie ganz aus dem Bild verlieren
       const l = Math.min(B - 80, Math.max(80 - o.b, o.ox + x + versatz[0])), t = Math.min(H - 60, Math.max(60 - o.h, y + versatz[1]));
-      rand.hidden = !(l < SICHER || t < SICHER || l + o.b > B - SICHER || t + o.h > H - SICHER) || o.key === 'logo';
+      rand.hidden = !(l < SICHER || t < SICHER || l + o.b > B - SICHER || t + o.h > H - SICHER) || ['logo', 'gname', 'gort'].includes(o.key);
       setze(o, { ...w, x: l - versatz[0] - o.ox, y: t - versatz[1] });
     };
     const ende = abbruch => {

@@ -139,7 +139,7 @@ export function standardZustand() {
     rechts: { titel: 'Next Steps', seite: 'rechts', breite: 'normal', pfeil: true },
     grund: { art: 'licht', bild: '', staerke: 0.5, tempo: 1 },
     stil: 'modern',
-    teile: {}, // Lage und Aussehen von Logo und Spalte
+    teile: { marke: {} }, // Lage und Aussehen von Logo, Gemeindename, Ort und Spalte
     schriften: [], // eigene Schriften: id, name, daten
     themen: [
       thema('kleingruppen', 'Kleingruppen', { art: 'kreise' }),

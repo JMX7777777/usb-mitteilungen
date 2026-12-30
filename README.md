@@ -60,7 +60,7 @@
 2. Name und Ort eintragen.
 3. **Logo auswählen** und ein Bild vom Gerät nehmen.
 
-> 💡 Am besten ist ein PNG mit durchsichtigem Hintergrund. Das machst du nur einmal, U.M merkt es sich.
+> 💡 Am besten ist ein PNG mit durchsichtigem Hintergrund. Das machst du nur einmal, U.M merkt es sich. Logo, Name und Ort kannst du danach im Bild einzeln antippen, verschieben und größer oder kleiner ziehen.
 
 <img src="docs/anleitung/bilder/gemeinde.webp" width="300" alt="Name und Logo eurer Gemeinde">
 

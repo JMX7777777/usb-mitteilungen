@@ -159,7 +159,8 @@ addEventListener('keydown', e => {
 
 // ---- Anfassen im Bild ----
 const extraVon = key => key?.startsWith('e') ? thema()?.extra.find(e => 'e' + e.id === key) : null;
-const teileVon = key => key === 'logo' || key === 'spalte' ? z.teile : thema().teile;
+const alleKeys = ['logo', 'gname', 'gort', 'spalte'], GEMEINDE = { gname: 'name', gort: 'ort' };
+const teileVon = key => alleKeys.includes(key) ? z.teile : thema().teile;
 const setzeTeil = (key, werte) => { const alle = teileVon(key); alle[key] = { ...alle[key], ...werte }; };
 const anfassen = griffe({
   leinwand: $('#leinwand'), ebene: $('#ebene'), name: o => nameVon(o, extraVon(o.key)),
@@ -379,6 +380,7 @@ const SEITEN = {
       ...(neutral() ? [el('p', { className: 'tipp' }, 'Hier anfangen: Name, Ort und Logo eurer Gemeinde eintragen.')] : []),
       feld('Name der Gemeinde', z.logo.name, w => { z.logo.name = w; }),
       feld('Ort', z.logo.ort, w => { z.logo.ort = w; }),
+      el('p', { className: 'hinweis' }, 'Logo, Name und Ort lassen sich im Bild einzeln antippen und verschieben. Das gilt für alle Themen.'),
       el('div', { className: 'gruppe' }, 'Logo',
         ...(z.logo.bild ? [el('img', { id: 'logobild', src: z.logo.bild, alt: 'Euer Logo' })] : []),
         el('div', { className: 'wahl' }, el('button', { onclick: () => datei.click() }, z.logo.bild ? 'Logo ändern' : 'Logo auswählen'),
@@ -503,15 +505,14 @@ function grundSeite() {
 }
 
 // ---- Einstellungen für das im Bild gewählte Teil ----
-const alleKeys = ['logo', 'spalte'];
 const hexfarbe = /^#[0-9a-f]{6}$/i;
 function teilSeite() {
   if (auswahl === 'grund') return grundSeite();
-  const key = auswahl, o = orte.find(o => o.key === key), extra = extraVon(key), t = thema(), alle = teileVon(key), st = key === 'logo' ? z.teile.logo ?? {} : stilVon(z, key === 'spalte' ? null : t, key);
+  const key = auswahl, o = orte.find(o => o.key === key), extra = extraVon(key), t = thema(), alle = teileVon(key), st = key === 'logo' ? z.teile.logo ?? {} : GEMEINDE[key] ? { schrift: 'inter', effekt: 'klar', ...z.teile[key] } : stilVon(z, key === 'spalte' ? null : t, key);
   const setze = werte => { setzeTeil(key, werte); geaendert(); }, neu = werte => { setze(werte); zeigeFelder(); };
   const text = extra ? extra.text !== undefined : key !== 'logo' && key !== 'qr' && !key.startsWith('karte'), zeile = /^z\d/.test(key) ? +key.slice(1) : -1;
-  const schreibe = extra ? w => { extra.text = w; } : key === 'spalte' ? w => { z.rechts.titel = w; } : zeile >= 0 ? w => { t.zeilen[zeile] = w; } : w => { t[key] = w; if (key === 'name') zeigeListe(); };
-  const inhalt = extra ? extra.text : key === 'spalte' ? z.rechts.titel : zeile >= 0 ? t.zeilen[zeile] : t[key];
+  const schreibe = extra ? w => { extra.text = w; } : key === 'spalte' ? w => { z.rechts.titel = w; } : GEMEINDE[key] ? w => { z.logo[GEMEINDE[key]] = w; } : zeile >= 0 ? w => { t.zeilen[zeile] = w; } : w => { t[key] = w; if (key === 'name') zeigeListe(); };
+  const inhalt = extra ? extra.text : key === 'spalte' ? z.rechts.titel : GEMEINDE[key] ? z.logo[GEMEINDE[key]] : zeile >= 0 ? t.zeilen[zeile] : t[key];
   const regler = (name, min, max, wert, tun) => el('label', {}, name, el('input', { type: 'range', min, max, step: 1, value: Math.round(wert), oninput: e => tun(Number(e.target.value)) }));
   const jetzt = () => orte.find(o => o.key === key), groesse = o => o.g && o.art !== 'figur' ? o.g : o.art === 'figur' || o.art === 'bild' ? o.b / 4 : o.f * 100;
   const seite = [el('div', { className: 'teilkopf' }, el('strong', {}, nameVon({ key }, extra)), muelleimer(nameVon({ key }, extra), key, 'muell'), el('button', { onclick: () => waehleTeil(null) }, 'Fertig'))];
@@ -533,10 +534,10 @@ function teilSeite() {
       ...(eigene ? [el('button', { className: 'breit', onclick: () => { z.schriften.splice(z.schriften.indexOf(eigene), 1); for (const l of [z.teile, ...z.themen.map(t => t.teile)]) for (const w of Object.values(l)) if (w.schrift === eigene.id) delete w.schrift; zeigeFelder(); geaendert(); } }, `„${eigene.name}“ entfernen`)] : []),
       el('p', { className: 'hinweis' }, 'Auch gekaufte Schriften (TTF, OTF, WOFF). Bitte prüfen, ob die Lizenz Videos erlaubt.')),
       ...(key === 'name' ? [] : [wahl('Effekt', mitZeig(EFFEKTE, 'e'), st.effekt, w => setzeTeil(key, { effekt: w }), 'drei'),
-        wahl('Ausrichtung', [['links', 'Linksbündig'], ['mitte', 'Zentriert'], ['rechts', 'Rechtsbündig']], st.aus ?? o?.aus, w => setzeTeil(key, { aus: w }), 'drei')]),
+        ...(GEMEINDE[key] ? [] : [wahl('Ausrichtung', [['links', 'Linksbündig'], ['mitte', 'Zentriert'], ['rechts', 'Rechtsbündig']], st.aus ?? o?.aus, w => setzeTeil(key, { aus: w }), 'drei')])]),
       wahl('Schreibweise', [[false, 'Normal'], [true, 'GROSS']], !!st.gross, w => setzeTeil(key, { gross: w })));
   }
-  if (text || key === 'logo' || (extra?.form && !istBunt(extra.form)) || FOTORAHMEN[rahmen]?.[2]) seite.push(el('div', { className: 'gruppe zeile' },
+  if (text || (extra?.form && !istBunt(extra.form)) || FOTORAHMEN[rahmen]?.[2]) seite.push(el('div', { className: 'gruppe zeile' },
     el('label', {}, 'Farbe', el('input', { type: 'color', value: hexfarbe.test(st.farbe) ? st.farbe : '#ffffff', oninput: e => setze({ farbe: e.target.value }) })),
     el('button', { disabled: !st.farbe, onclick: () => { delete alle[key].farbe; zeigeFelder(); geaendert(); } }, 'Automatisch')));
   ohneRegler = !o;
@@ -546,7 +547,7 @@ function teilSeite() {
   const roh = alle[key] ?? {}, bewege = werte => { setzeTeil(key, werte); probe = performance.now(); };
   if (!alleKeys.includes(key)) seite.push(wahl('Auftritt', mitZeig({ ...AUFTRITTE, ...(text && key !== 'name' ? TEXTAUFTRITTE : {}) }, 'a'), roh.rein ?? 'auto', w => bewege({ rein: w }), 'drei'));
   const bewegungen = { ...BEWEGUNGEN, ...(text && key !== 'name' ? TEXTBEWEGUNGEN : {}) };
-  if (key === 'spalte') delete bewegungen.laufschrift;
+  if (alleKeys.includes(key)) delete bewegungen.laufschrift;
   seite.push(wahl('Bewegung', mitZeig(bewegungen, 'b'), roh.bew ?? (key.startsWith('karte') ? 'schweben' : 'ruhig'), w => bewege({ bew: w }), 'drei'),
     el('button', { className: 'breit abstand', onclick: () => { probe = performance.now(); } }, 'Bewegung ansehen'),
     el('label', {}, 'Deckkraft', el('input', { type: 'range', min: 5, max: 100, value: Math.round((roh.deck ?? 1) * 100), oninput: e => setze({ deck: e.target.value / 100 }) })));
@@ -557,7 +558,7 @@ function teilSeite() {
 let letzteSeite = '';
 function zeigeFelder() {
   // Beim Tippen in die Felder verschwundene Teile (leerer Text) nicht weiter bearbeiten
-  if (auswahl && !thema() && !['logo', 'spalte'].includes(auswahl)) auswahl = null;
+  if (auswahl && !thema() && !alleKeys.includes(auswahl)) auswahl = null;
   if (auswahl?.startsWith('e') && !extraVon(auswahl)) auswahl = null;
   // Wer eine Leiste zur Seite gewischt hat, soll nach dem Antippen dort bleiben
   const weg = new Map([...document.querySelectorAll('#felder [data-leiste]')].map(e => [e.dataset.leiste, [e.scrollLeft, e.scrollTop]])), seite = auswahl ?? reiter, oben = seite === letzteSeite ? $('#felder').scrollTop : 0;

@@ -62,19 +62,36 @@ function passendesLogo(bild, dunkel) {
 // Ein Teil ist alles, was sich im Bild anfassen lässt: key, Lage (x, y, b, h), Drehung d und sein fertiges Bild mit Rand
 const probe = () => flaeche(8, 8).getContext('2d');
 
-function logoTeil(z, bild, welt, E, melde) {
-  const { logo } = z, st = z.teile.logo ?? {}, f = st.f ?? 1, x0 = st.x ?? E.ox + RAND, y0 = st.y ?? 18, m = probe();
-  const texte = [[800, logo.name, 54], [500, logo.ort, logo.name.trim() ? 40 : 48]].filter(t => t[1].trim());
+// Logo, Name und Ort: anfangs als Block oben, jedes für sich zu verschieben.
+// teile.marke ist die Lage des ganzen Blocks aus Ständen, in denen er noch ein einziges Teil war.
+function gemeindeTeile(z, bild, welt, E, melde) {
+  const { logo, teile } = z, a = teile.marke ?? {}, f = a.f ?? 1, x0 = a.x ?? E.ox + RAND, y0 = a.y ?? 18, m = probe(), fertig = [];
   const lf = bild ? Math.min(134 / bild.height, 520 / bild.width) : 0, lb = bild ? bild.width * lf : 0, tx = bild ? lb + 34 : 0;
-  const zeilen = texte.map(([g, t, max]) => [g, passeText(messer(m, g, st.schrift), t, E.L - 2 * RAND - tx, max * ZEILE, max, MIN)]);
-  if (zeilen.some(([, r]) => r.zuKlein)) melde('Name der Gemeinde');
-  const b = Math.max(40, tx + Math.max(0, ...zeilen.map(([g, r]) => Math.max(0, ...r.zeilen.map(t => messer(m, g, st.schrift)(t, r.groesse))))));
-  const c = flaeche(Math.ceil((b + 40) * f), Math.ceil(174 * f)), ctx = c.getContext('2d');
-  ctx.scale(f, f); ctx.translate(20, 20);
-  if (bild) ctx.drawImage(bild, 0, (134 - bild.height * lf) / 2, lb, bild.height * lf);
-  let y = (134 - zeilen.reduce((s, [, r]) => s + r.zeilen.length * r.groesse * ZEILE, 0)) / 2;
-  for (const [g, r] of zeilen) y += schreibe(ctx, g, r, tx, y, st.farbe ?? welt.text, st.schrift);
-  return { key: 'logo', art: 'logo', x: x0, y: y0, b: b * f, h: 134 * f, f, d: st.d ?? 0, bild: c, rand: 20 * f };
+  const texte = [['gname', 800, logo.name, 54], ['gort', 500, logo.ort, logo.name.trim() ? 40 : 48]].filter(t => t[2].trim()).map(([key, gewicht, roh, max]) => {
+    const st = teile[key] ?? {}, text = st.gross ? roh.trim().toUpperCase() : roh.trim(), mm = messer(m, gewicht, st.schrift), r = passeText(mm, text, E.L - 2 * RAND - tx, max * ZEILE, max, MIN);
+    if (r.zuKlein && st.x === undefined) melde('Name der Gemeinde');
+    return { key, gewicht, st, text, mm, r, breit: zeilen => g => Math.max(40, ...zeilen.map(t => mm(t, g))) };
+  });
+  const block = Math.max(40, tx + Math.max(0, ...texte.map(t => t.breit(t.r.zeilen)(t.r.groesse))));
+  // Platz im Block, samt dessen Größe und Drehung
+  const lege = (x, y, b, h) => {
+    const w = (a.d ?? 0) * Math.PI / 180, mx = x0 + block * f / 2, my = y0 + 67 * f, dx = x0 + (x + b / 2) * f - mx, dy = y0 + (y + h / 2) * f - my;
+    return { x: mx + dx * Math.cos(w) - dy * Math.sin(w) - b * f / 2, y: my + dx * Math.sin(w) + dy * Math.cos(w) - h * f / 2 };
+  };
+  if (bild) {
+    const st = teile.logo ?? {}, k = st.f ?? f, h = bild.height * lf, o = lege(0, (134 - h) / 2, lb, h), c = flaeche(Math.ceil(lb * k), Math.ceil(h * k));
+    c.getContext('2d').drawImage(bild, 0, 0, lb * k, h * k);
+    fertig.push({ key: 'logo', art: 'logo', x: st.x ?? o.x, y: st.y ?? o.y, b: lb * k, h: h * k, f: k, d: st.d ?? a.d ?? 0, bild: c, rand: 0 });
+  }
+  let y = (134 - texte.reduce((s, { r }) => s + r.zeilen.length * r.groesse * ZEILE, 0)) / 2;
+  for (const { key, gewicht, st, text, mm, r, breit } of texte) {
+    // Verschobenes ist nicht mehr an den Platz im Block gebunden und bleibt möglichst in einer Zeile
+    const frei = st.x !== undefined, g = frei ? st.g : r.groesse * f, zeilen = frei ? brecheText(mm, text, B - 2 * RAND, g) : r.zeilen;
+    const h = r.zeilen.length * r.groesse * ZEILE, o = lege(tx, y, breit(r.zeilen)(r.groesse), h), b = breit(zeilen)(g);
+    fertig.push({ key, art: 'pille', x: st.x ?? o.x, y: st.y ?? o.y, b, g, d: st.d ?? a.d ?? 0, ...schriftzug({ zeilen, g, gewicht, schrift: st.schrift, effekt: st.effekt, farbe: st.farbe ?? welt.text, aus: 'links', b, welt }) });
+    y += h;
+  }
+  return fertig;
 }
 
 function spaltenTeil(z, welt, E, melde) {
@@ -351,7 +368,7 @@ function vorbereiten(z, plan, bilder) {
     let w = welten.get(name);
     if (w) return w;
     const welt = farbwelt({ ...z, farbwelt: name });
-    w = { name, welt, logo: logoTeil(z, original && passendesLogo(original, welt.dunkel), welt, E, melde), spalte: spaltenTeil(z, welt, E, melde), schleier: null };
+    w = { name, welt, gemeinde: gemeindeTeile(z, original && passendesLogo(original, welt.dunkel), welt, E, melde), spalte: spaltenTeil(z, welt, E, melde), schleier: null };
     welten.set(name, w);
     return w;
   };
@@ -365,7 +382,7 @@ function vorbereiten(z, plan, bilder) {
     const s = plan.szenen[i], t = s?.thema, { w, grund } = wie(i), name = z.logo.name.trim() || z.logo.ort;
     const text = s ? textTeile(s, i, plan, z, bilder, w.welt, E, () => {}) : [], fotos = s ? karten(s, bilder, imHandy, name, w.welt, E) : [];
     fotos.forEach((k, nr) => Object.assign(k, { nr, von: fotos.length }));
-    const alle = [w.logo, w.spalte].filter(Boolean), je = new Map();
+    const alle = [...w.gemeinde, w.spalte].filter(Boolean), je = new Map();
     const lege = (teile, gemeinsam) => { for (const x of teile) if (x.key) je.set(x.key, [...(je.get(x.key) ?? []), { ...x, gemeinsam, ein: (gemeinsam ? z : t).teile[x.key] ?? {} }]); };
     const hinten = text.filter(x => x.key && t.teile[x.key]?.hinten);
     lege(fotos); lege(alle, true); lege(hinten); lege(text.filter(x => !hinten.includes(x)));
@@ -521,7 +538,7 @@ export function zeichne(ctx, z, plan, bilder, t, { still = false } = {}) {
 export function pruefeTexte(z, plan, bilder) {
   const zuKlein = new Set(), melde = f => zuKlein.add(f), E = einteilung(z.rechts), welt = farbwelt(z), bild = bilder.get(z.logo.bild);
   spaltenTeil(z, welt, E, melde);
-  logoTeil(z, bild && passendesLogo(bild, welt.dunkel), welt, E, melde);
+  gemeindeTeile(z, bild && passendesLogo(bild, welt.dunkel), welt, E, melde);
   plan.szenen.forEach((s, i) => { if (s.thema !== plan.szenen[i - 1]?.thema) textTeile(s, i, plan, z, bilder, farbwelt({ ...z, farbwelt: s.thema.farbwelt || z.farbwelt }), E, melde); });
   return [...zuKlein];
 }
